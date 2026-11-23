@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { T, useLang } from '../lang.jsx';
-const LINKS = [['productos', 'Productos', 'Products'], ['compradores', 'Para compradores', 'For buyers'], ['empresa', 'Empresa', 'Company']];
+const LINKS = [['compradores', 'Para compradores', 'For buyers'], ['nosotros', 'Nosotros', 'About us'], ['productos', 'Productos', 'Products'], ['empresa', 'Historia', 'History']];
 export default function Header() {
   const { l, setL } = useLang();
   const [open, setOpen] = useState(false);

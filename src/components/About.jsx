@@ -43,6 +43,7 @@ export default function About() {
           <figcaption><T es="Equipo de planta en la sala de proceso." en="Plant team in the processing room." /></figcaption>
         </figure>
         <div className="ab-text">
+          <p className="eyebrow rv"><T es="Nuestra historia" en="Our history" /></p>
           <h2><Words es="Una empresa guayaquileña con vocación exportadora" en="A Guayaquil company with an export focus" /></h2>
           <p className="intro"><T es="Constituida el 12 de marzo de 2008 en Guayaquil, EXPOMARIFRES S.A. opera en el comercio mayorista de camarón y productos pesqueros. Nuestro enfoque es el comercio internacional entre empresas: vendemos en volúmenes comerciales a importadores y distribuidores, no al consumidor final." en="Incorporated on March 12, 2008 in Guayaquil, EXPOMARIFRES S.A. operates in the wholesale trade of shrimp and fishery products. We focus on international business-to-business trade: we sell in commercial volumes to importers and distributors, not to individual consumers." /></p>
           <div className="years"><b data-years={yearsSince2008()}>{yearsSince2008()}</b><span><T es="años desde la constitución de la empresa" en="years since the company was incorporated" /></span></div>

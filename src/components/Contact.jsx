@@ -2,13 +2,14 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap, NO_REDUCE } from '../motion.js';
 import { T, useLang } from '../lang.jsx';
 import { Words, Arrow } from '../ui.jsx';
+import { PRODUCT_OPTIONS } from '../data.js';
 // Se configuran en Vercel (Settings → Environment Variables) o en un archivo .env local
 const EMAIL = import.meta.env.VITE_CONTACT_EMAIL || '';
 const WA = import.meta.env.VITE_CONTACT_WHATSAPP || '';
 const waUrl = 'https://wa.me/' + WA.replace(/\D/g, '');
 const MSG = {
-  es: { missing: 'El envío por correo aún no está configurado. Intenta de nuevo más tarde.', need: 'Completa los tres campos con un correo válido para enviar tu consulta.', ok: 'Abriendo tu programa de correo…', subject: 'Consulta desde la web' },
-  en: { missing: 'Email sending is not set up yet. Please try again later.', need: 'Please fill in all three fields with a valid email to send your inquiry.', ok: 'Opening your email app…', subject: 'Inquiry from the website' },
+  es: { missing: 'El envío por correo aún no está configurado. Intenta de nuevo más tarde.', need: 'Completa los campos requeridos con un correo válido para enviar tu consulta.', ok: 'Abriendo tu programa de correo…', subject: 'Consulta comercial desde la web' },
+  en: { missing: 'Email sending is not set up yet. Please try again later.', need: 'Please fill in the required fields with a valid email to send your inquiry.', ok: 'Opening your email app…', subject: 'Commercial inquiry from the website' },
 };
 export function Contact() {
   const r = useRef();
@@ -18,21 +19,32 @@ export function Contact() {
     const mm = gsap.matchMedia(r);
     mm.add(NO_REDUCE, () => {
       gsap.from('.ct-in', { y: 26, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: r.current, start: 'top 70%', once: true } });
-      gsap.from('.form > div', { y: 18, opacity: 0, duration: 0.7, stagger: 0.09, delay: 0.2, ease: 'power3.out', scrollTrigger: { trigger: '.form', start: 'top 85%', once: true } });
+      gsap.from('.form > div', { y: 18, opacity: 0, duration: 0.7, stagger: 0.07, delay: 0.2, ease: 'power3.out', scrollTrigger: { trigger: '.form', start: 'top 85%', once: true } });
     });
     return () => mm.revert();
   }, []);
   const submit = (e) => {
     e.preventDefault();
     const f = e.currentTarget;
-    const d = { name: f.name.value.trim(), email: f.email.value.trim(), message: f.message.value.trim() };
-    const bad = !d.name ? f.name : (!d.email || !f.email.checkValidity()) ? f.email : !d.message ? f.message : null;
+    const d = {
+      name: f.name.value.trim(), company: f.company.value.trim(), email: f.email.value.trim(),
+      country: f.country.value.trim(), product: f.product.value, message: f.message.value.trim(),
+    };
+    const bad = !d.name ? f.name
+      : !d.company ? f.company
+      : (!d.email || !f.email.checkValidity()) ? f.email
+      : !d.country ? f.country
+      : !d.product ? f.product
+      : !d.message ? f.message
+      : null;
     if (bad) { setSt({ k: 'need', err: true }); bad.focus(); return; }
     if (!EMAIL) { setSt({ k: 'missing', err: true }); return; }
     setSt({ k: 'ok' });
-    const body = `Nombre / Name: ${d.name}\nEmail: ${d.email}\n\n${d.message}`;
+    const productLabel = d.product === '__other__' ? (l === 'en' ? "I don't know yet / I'd like advice" : 'Aún no lo sé / quiero asesoría') : d.product;
+    const body = `Nombre / Name: ${d.name}\nEmpresa / Company: ${d.company}\nEmail: ${d.email}\nPaís / Country: ${d.country}\nProducto de interés / Product of interest: ${productLabel}\n\n${d.message}`;
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(MSG[l].subject)}&body=${encodeURIComponent(body)}`;
   };
+  const i = l === 'en' ? 1 : 0;
   return (
     <section id="contacto" className="sec-cta" ref={r}>
       <div className="wrap ct">
@@ -46,9 +58,22 @@ export function Contact() {
           </dl>
         </div>
         <form className="form" noValidate onSubmit={submit}>
-          <div><label htmlFor="n"><T es="Nombre y empresa" en="Name and company" /></label><input id="n" name="name" type="text" autoComplete="name" required /></div>
-          <div><label htmlFor="c"><T es="Tu correo" en="Your email" /></label><input id="c" name="email" type="email" autoComplete="email" required /></div>
-          <div><label htmlFor="m"><T es="Producto y volumen de interés" en="Product and volume of interest" /></label><textarea id="m" name="message" required /></div>
+          <div className="fr2">
+            <div><label htmlFor="n"><T es="Nombre" en="Name" /></label><input id="n" name="name" type="text" autoComplete="name" required /></div>
+            <div><label htmlFor="co"><T es="Empresa" en="Company" /></label><input id="co" name="company" type="text" autoComplete="organization" required /></div>
+          </div>
+          <div className="fr2">
+            <div><label htmlFor="c"><T es="Tu correo" en="Your email" /></label><input id="c" name="email" type="email" autoComplete="email" required /></div>
+            <div><label htmlFor="pa"><T es="País" en="Country" /></label><input id="pa" name="country" type="text" autoComplete="country-name" required /></div>
+          </div>
+          <div>
+            <label htmlFor="pr"><T es="Producto de interés" en="Product of interest" /></label>
+            <select id="pr" name="product" defaultValue="" required>
+              <option value="" disabled><T es="Selecciona un producto" en="Select a product" /></option>
+              {PRODUCT_OPTIONS.map((o, n) => <option key={n} value={n === PRODUCT_OPTIONS.length - 1 ? '__other__' : o[i]}>{o[i]}</option>)}
+            </select>
+          </div>
+          <div><label htmlFor="m"><T es="Volumen y detalles de tu consulta" en="Volume and details of your inquiry" /></label><textarea id="m" name="message" required /></div>
           <div><button className="btn btn-dark" type="submit"><T es="Enviar consulta" en="Send inquiry" /><Arrow /></button></div>
           <p id="status" role="status" aria-live="polite" className={st?.err ? 'err' : ''}>{st ? MSG[l][st.k] : ''}</p>
         </form>
@@ -63,8 +88,9 @@ export function Footer() {
         <div className="top">
           <div><b>EXPOMARIFRES S.A.</b><br />Mariscos Frescos · Guayaquil, Guayas, Ecuador</div>
           <nav className="fn" aria-label="Pie">
-            <a href="#productos"><T es="Productos" en="Products" /></a><a href="#compradores"><T es="Para compradores" en="For buyers" /></a>
-            <a href="#empresa"><T es="Empresa" en="Company" /></a><a href="#contacto"><T es="Contacto" en="Contact" /></a>
+            <a href="#compradores"><T es="Para compradores" en="For buyers" /></a><a href="#nosotros"><T es="Nosotros" en="About us" /></a>
+            <a href="#productos"><T es="Productos" en="Products" /></a><a href="#empresa"><T es="Historia" en="History" /></a>
+            <a href="#contacto"><T es="Contacto" en="Contact" /></a>
           </nav>
         </div>
         <div className="bot"><span>© {new Date().getFullYear()} EXPOMARIFRES S.A.</span><span><T es="Comercio al por mayor de camarón y productos pesqueros" en="Wholesale trade of shrimp and fishery products" /></span></div>
