@@ -136,6 +136,25 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .rk-bridge{font-weight:500;color:#fff}
 .rk-close{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;margin-top:clamp(48px,7vw,90px);padding-top:clamp(28px,4vw,44px);border-top:2px solid var(--orange)}
 .rk-close p{font:700 clamp(22px,2.8vw,34px)/1.2 var(--display);max-width:30ch}
+.rk-tags{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:clamp(28px,4vw,40px);padding-top:clamp(20px,3vw,28px);border-top:1px solid rgba(255,255,255,.22)}
+.rk-tags li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#fff}
+.rk-tags li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);flex:none}
+
+/* aliado: posicionamiento, sin cifras */
+.gd-in{max-width:62ch}
+.gd h2{color:var(--yellow);max-width:20ch}
+.gd-cta{margin-top:clamp(28px,4vw,40px)}
+
+/* confianza: tarjetas de relación comercial (contenido de ejemplo) */
+.ts-head{max-width:54ch}
+.ts-grid{margin-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+.ts-card{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:clamp(24px,3vw,32px) 0;border-bottom:1px solid var(--line);align-items:start}
+.ts-av{width:64px;height:64px;border-radius:50%;background:var(--sand);color:var(--orange-ink);display:flex;align-items:center;justify-content:center;font:700 17px var(--display)}
+.ts-quote{font-size:18px;max-width:58ch}
+.ts-who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:12px}
+.ts-who b{font-size:16px}
+.ts-who span{font-size:14px;color:var(--muted)}
+.ts-note{margin-top:22px;font-size:13px;color:var(--muted)}
 
 /* eyebrow: pequeña etiqueta editorial reutilizada en varias secciones */
 .eyebrow{font:700 14px/1 var(--body);text-transform:uppercase;letter-spacing:.09em;color:var(--orange-ink);margin-bottom:14px}
@@ -148,6 +167,8 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .vp-n{font:800 15px/1 var(--display);color:var(--orange-ink);padding-top:3px}
 .vp-item h3{font-size:20px;margin-bottom:6px}
 .vp-item p{color:var(--muted);max-width:48ch}
+.vp-note{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
+.vp-note span{color:var(--muted);font-weight:400}
 .vp-fig{position:sticky;top:120px;margin:0}
 .vp-photo{overflow:hidden;aspect-ratio:4/5;background:var(--sand);border-radius:var(--r)}
 .vp-photo img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:center}
@@ -253,5 +274,5 @@ footer b{font:700 22px var(--display);color:#fff}
   .hero-facts .wrap{gap:10px}
   .hero-facts span{display:none}
   .hero-facts .wrap>div{padding:12px 0}
-  .rk-close .btn{width:100%}
+  .rk-close .btn,.gd-cta{width:100%}
 }
