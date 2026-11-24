@@ -20,18 +20,18 @@ export default function Risks() {
       <div className="wrap rk-grid">
         <div className="rk-head">
           <h2><Words
-            es="¿Buscas un proveedor confiable de camarones congelados y productos del mar para tu negocio?"
-            en="Looking for a reliable supplier of frozen shrimp and seafood for your business?" /></h2>
+            es="Un buen abastecimiento comienza con el proveedor correcto"
+            en="Reliable sourcing starts with the right supplier" /></h2>
         </div>
         <div className="rk-ans">
           <i className="rk-rule" aria-hidden="true" />
           <p className="intro rv">
-            <T es="Encontrar un proveedor comercial confiable significa contar con productos que respondan a las necesidades de tu negocio, información clara sobre lo que compras y una relación comercial en la que puedas apoyarte pedido tras pedido."
-               en="Finding a reliable commercial supplier means having products that meet your business's needs, clear information about what you buy, and a business relationship you can rely on, order after order." />
+            <T es="Elegir productos del mar para tu negocio requiere calidad, confianza y una propuesta comercial que responda a tus necesidades."
+               en="Choosing seafood products for your business requires quality, trust, and a commercial offering that meets your needs." />
           </p>
           <p className="intro rv rk-bridge">
-            <T es="En EXPOMARIFRES S.A. trabajamos desde ese punto de partida: comercio mayorista de camarón congelado y productos pesqueros desde Guayaquil, Ecuador, con atención directa y condiciones claras para importadores y distribuidores."
-               en="At EXPOMARIFRES S.A. we work from that starting point: wholesale trade of frozen shrimp and fishery products from Guayaquil, Ecuador, with direct service and clear terms for importers and distributors." />
+            <T es="En EXPOMARIFRES conectamos tu negocio con camarones congelados y mariscos ecuatorianos."
+               en="At EXPOMARIFRES, we connect your business with frozen shrimp and Ecuadorian seafood products." />
           </p>
         </div>
       </div>
