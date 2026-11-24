@@ -3,12 +3,11 @@ import { gsap, NO_REDUCE } from '../motion.js';
 import { T } from '../lang.jsx';
 import { Words } from '../ui.jsx';
 
-// Diferenciadores respaldados por los datos confirmados de la empresa (sin cifras ni clientes).
+// Propuesta de valor: de Ecuador a mercados internacionales, en tres elementos.
 const VALUE = [
-  [['Enfoque B2B', 'B2B focus'], ['Vendemos en volúmenes comerciales a importadores y distribuidores, no al consumidor final.', 'We sell in commercial volumes to importers and distributors, not individual consumers.']],
-  [['Atención directa desde Guayaquil', 'Direct service from Guayaquil'], ['Trato directo con la empresa, sin intermediarios, desde nuestra sede en Guayaquil, Ecuador.', 'Direct dealings with the company, no intermediaries, from our headquarters in Guayaquil, Ecuador.']],
-  [['Trayectoria desde 2008', 'Track record since 2008'], ['Constituida el 12 de marzo de 2008, con años de operación en el comercio mayorista de productos del mar.', 'Incorporated on March 12, 2008, with years of operation in the wholesale seafood trade.']],
-  [['Relaciones comerciales estables', 'Stable business relationships'], ['Trabajamos en el desarrollo de mercados y en cuentas de largo plazo, con precios y condiciones claras.', 'We work on market development and long-term accounts, with clear pricing and terms.']],
+  [['Origen ecuatoriano', 'Ecuadorian Origin'], ['Productos del mar provenientes de Ecuador.', 'Seafood products from Ecuador.']],
+  [['Volúmenes comerciales', 'Commercial Volumes'], ['Camarones congelados para negocios y distribuidores.', 'Frozen shrimp supply for businesses and distributors.']],
+  [['Alcance internacional', 'International Reach'], ['Conectamos productos ecuatorianos con oportunidades en mercados internacionales.', 'Connecting Ecuadorian products with opportunities in global markets.']],
 ];
 
 export default function Value() {
@@ -29,8 +28,8 @@ export default function Value() {
     <section id="nosotros" ref={r}>
       <div className="wrap vp-grid">
         <div className="vp-text">
-          <h2><Words es="Productos del mar ecuatorianos. Una propuesta comercial pensada para tu negocio." en="Ecuadorian seafood. A commercial proposal built for your business." /></h2>
-          <p className="intro rv"><T es="EXPOMARIFRES S.A. opera en el comercio mayorista de camarón y productos pesqueros desde Guayaquil. Trabajamos directamente con importadores y distribuidores, en volúmenes comerciales y con condiciones claras desde la primera cotización." en="EXPOMARIFRES S.A. operates in the wholesale trade of shrimp and fishery products from Guayaquil. We work directly with importers and distributors, in commercial volumes and with clear terms from the first quote." /></p>
+          <h2><Words es="Productos del mar ecuatorianos que conectan negocios con oportunidades." en="Ecuadorian seafood connecting businesses with opportunities." /></h2>
+          <p className="intro rv"><T es="Desde Ecuador hacia mercados internacionales, EXPOMARIFRES conecta negocios con camarones congelados y productos del mar para su comercialización y distribución." en="From Ecuador to international markets, EXPOMARIFRES connects businesses with frozen shrimp and seafood products for commercial distribution." /></p>
           <ul className="vp-list">
             {VALUE.map(([h, p], n) => (
               <li className="vp-item" key={h[0]}>
@@ -39,6 +38,10 @@ export default function Value() {
               </li>
             ))}
           </ul>
+          <p className="vp-note rv">
+            <b><T es="Más de 15 años de trayectoria comercial." en="Over 15 years of commercial experience." /></b>
+            {' '}<span>Guayaquil, Ecuador · <T es="Desde 2008" en="Since 2008" /></span>
+          </p>
         </div>
         <figure className="vp-fig">
           <div className="vp-photo"><img src="/img/tina.webp" alt="Camarón pelado en una tina de proceso" width="1000" height="750" loading="lazy" decoding="async" /></div>

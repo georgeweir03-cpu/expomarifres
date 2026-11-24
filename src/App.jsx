@@ -5,6 +5,8 @@ import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import Risks from './components/Risks.jsx';
 import Value from './components/Value.jsx';
+import Guide from './components/Guide.jsx';
+import Testimonials from './components/Testimonials.jsx';
 import Marquee from './components/Marquee.jsx';
 import Products from './components/Products.jsx';
 import Vision from './components/Vision.jsx';
@@ -26,7 +28,7 @@ export default function App() {
       ScrollTrigger.batch('.rv', { start: 'top 90%', once: true,
         onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out', overwrite: true }) });
       // Transición entre secciones: las secciones oscura y naranja se abren a todo el ancho al entrar
-      ['#compradores', '#vision', '#contacto'].forEach((s) =>
+      ['#compradores', '#aliado', '#vision', '#contacto'].forEach((s) =>
         gsap.fromTo(s, { clipPath: 'inset(8% 4% 0% 4%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
           scrollTrigger: { trigger: s, start: 'top 98%', end: 'top 30%', scrub: true } }));
     });
@@ -45,6 +47,8 @@ export default function App() {
           <Hero />
           <Risks />
           <Value />
+          <Guide />
+          <Testimonials />
           <Marquee />
           <Products />
           <Vision />

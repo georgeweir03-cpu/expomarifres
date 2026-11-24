@@ -3,8 +3,13 @@ import { gsap, NO_REDUCE } from '../motion.js';
 import { T } from '../lang.jsx';
 import { Words, Arrow } from '../ui.jsx';
 
-// Pregunta comercial -> respuesta que conecta con la propuesta de valor -> transición a "Nosotros".
-// No es una lista de riesgos/dificultades: es una narrativa comercial continua.
+// El riesgo de no tener un proveedor confiable -> la respuesta -> transición a la propuesta de valor.
+const SIGNS = [
+  ['Calidad inconsistente', 'Inconsistent Quality'],
+  ['Disponibilidad limitada', 'Limited Availability'],
+  ['Interrupciones en el abastecimiento', 'Supply Disruptions'],
+];
+
 export default function Risks() {
   const r = useRef();
   useLayoutEffect(() => {
@@ -20,19 +25,21 @@ export default function Risks() {
       <div className="wrap rk-grid">
         <div className="rk-head">
           <h2><Words
-            es="Un buen abastecimiento comienza con el proveedor correcto"
-            en="Reliable sourcing starts with the right supplier" /></h2>
+            es="¿Qué sucede cuando tu abastecimiento de productos del mar no está garantizado?"
+            en="What happens when your seafood supply is not guaranteed?" /></h2>
         </div>
         <div className="rk-ans">
           <i className="rk-rule" aria-hidden="true" />
           <p className="intro rv">
-            <T es="Elegir productos del mar para tu negocio requiere calidad, confianza y una propuesta comercial que responda a tus necesidades."
-               en="Choosing seafood products for your business requires quality, trust, and a commercial offering that meets your needs." />
+            <T es="Un suministro irregular, la calidad inconsistente y la falta de disponibilidad pueden afectar las operaciones de tu negocio y la confianza de tus clientes."
+               en="Inconsistent supply, varying product quality and limited availability can disrupt your operations and affect your customers' trust." />
           </p>
           <p className="intro rv rk-bridge">
-            <T es="En EXPOMARIFRES conectamos tu negocio con camarones congelados y mariscos ecuatorianos."
-               en="At EXPOMARIFRES, we connect your business with frozen shrimp and Ecuadorian seafood products." />
+            <T es="Tu negocio merece un abastecimiento confiable." en="Your business deserves a reliable supply." />
           </p>
+          <ul className="rk-tags rv">
+            {SIGNS.map(([es, en]) => <li key={es}><T es={es} en={en} /></li>)}
+          </ul>
         </div>
       </div>
       <div className="wrap rk-close">
