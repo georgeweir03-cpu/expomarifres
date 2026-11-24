@@ -35,8 +35,8 @@ export default function Hero() {
       </div>
       <div className="hero-veil" aria-hidden="true" />
       <div className="wrap hero-in">
-        <h1 id="h1"><Words es="Comercializamos camarones congelados en volúmenes comerciales." en="We market frozen shrimp in commercial volumes." /></h1>
-        <p className="lead hf"><T es="Disfruta de nuestra variedad de mariscos ecuatorianos." en="Enjoy our variety of Ecuadorian seafood." /></p>
+        <h1 id="h1"><Words es="Comercializamos camarones congelados en volúmenes comerciales" en="Frozen Shrimp Supply at Commercial Scale" /></h1>
+        <p className="lead hf"><T es="Disfruta de nuestra variedad de mariscos ecuatorianos" en="Enjoy our variety of Ecuadorian seafood." /></p>
         <div className="btns hf">
           <a className="btn btn-pri" href="#productos"><T es="Explora nuestra variedad" en="Explore our variety" /><Arrow /></a>
           <a className="btn btn-line" href="#contacto"><T es="Solicitar información comercial" en="Request commercial information" /></a>
