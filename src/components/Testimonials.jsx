@@ -40,10 +40,8 @@ export default function Testimonials() {
           {DEMO.map((d) => (
             <li className="ts-card" key={d.name}>
               <span className="ts-av" aria-hidden="true">{d.init}</span>
-              <div className="ts-body">
-                <p className="ts-quote">"<T es={d.quote[0]} en={d.quote[1]} />"</p>
-                <p className="ts-who"><b>{d.name}</b><span><T es={d.role[0]} en={d.role[1]} /></span></p>
-              </div>
+              <p className="ts-quote">"<T es={d.quote[0]} en={d.quote[1]} />"</p>
+              <p className="ts-who"><b>{d.name}</b><span><T es={d.role[0]} en={d.role[1]} /></span></p>
             </li>
           ))}
         </ul>

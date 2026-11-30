@@ -44,7 +44,7 @@ export default function Value() {
           </p>
         </div>
         <figure className="vp-fig">
-          <div className="vp-photo"><img src="/img/tina.webp" alt="Camarón pelado en una tina de proceso" width="1000" height="750" loading="lazy" decoding="async" /></div>
+          <div className="vp-photo"><img src="/img/camaron-tina-ind.webp" alt="Camarón pelado en una tina de proceso industrial" width="1000" height="750" loading="lazy" decoding="async" /></div>
           <figcaption><T es="Camarón pelado en tina de proceso." en="Peeled shrimp in a process tank." /></figcaption>
         </figure>
       </div>

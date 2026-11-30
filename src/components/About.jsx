@@ -39,8 +39,8 @@ export default function About() {
     <section id="empresa" className="sec-sand ab" ref={r}>
       <div className="wrap ab-grid">
         <figure className="ab-fig">
-          <div className="ab-photo"><img src="/img/proceso.webp" alt={l === 'en' ? 'Plant team peeling shrimp in the processing room' : 'Equipo de planta pelando camarón en la sala de proceso'} width="900" height="1125" loading="lazy" decoding="async" /></div>
-          <figcaption><T es="Equipo de planta en la sala de proceso." en="Plant team in the processing room." /></figcaption>
+          <div className="ab-photo"><img src="/img/camaron-congelado.webp" alt={l === 'en' ? 'Frozen shrimp, our main export product' : 'Camarón congelado, nuestro principal producto de exportación'} width="917" height="463" loading="lazy" decoding="async" /></div>
+          <figcaption><T es="Camarón congelado, nuestro producto principal." en="Frozen shrimp, our main product." /></figcaption>
         </figure>
         <div className="ab-text">
           <p className="eyebrow rv"><T es="Nuestra historia" en="Our history" /></p>

@@ -12,6 +12,7 @@ import Products from './components/Products.jsx';
 import Vision from './components/Vision.jsx';
 import Process from './components/Process.jsx';
 import About from './components/About.jsx';
+import FAQ from './components/FAQ.jsx';
 import { Contact, Footer, WhatsAppFab } from './components/Contact.jsx';
 
 export default function App() {
@@ -54,6 +55,7 @@ export default function App() {
           <Vision />
           <Process />
           <About />
+          <FAQ />
           <Contact />
         </main>
         <Footer /><WhatsAppFab />

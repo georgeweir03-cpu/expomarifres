@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, NO_REDUCE } from '../motion.js';
-import { T } from '../lang.jsx';
+import { T, useLang } from '../lang.jsx';
 import { Words, Arrow } from '../ui.jsx';
 
 // El riesgo de no tener un proveedor confiable -> la respuesta -> transición a la propuesta de valor.
@@ -12,11 +12,16 @@ const SIGNS = [
 
 export default function Risks() {
   const r = useRef();
+  const { l } = useLang();
   useLayoutEffect(() => {
     const mm = gsap.matchMedia(r);
     mm.add(NO_REDUCE, () => {
       gsap.fromTo('.rk-rule', { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: 1.1, ease: 'power3.inOut', scrollTrigger: { trigger: '.rk-ans', start: 'top 85%', once: true } });
       gsap.from('.rk-close > *', { y: 26, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.rk-close', start: 'top 88%', once: true } });
+      // Foto de proceso: se descubre con una cortina, como el resto de fotos del sitio
+      gsap.fromTo('.rk-photo', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut', scrollTrigger: { trigger: '.rk-photo', start: 'top 85%', once: true } });
+      gsap.fromTo('.rk-photo img', { scale: 1.18 }, { scale: 1.04, duration: 1.7, ease: 'power2.out', scrollTrigger: { trigger: '.rk-photo', start: 'top 85%', once: true } });
+      gsap.to('.rk-photo img', { yPercent: 5, ease: 'none', scrollTrigger: { trigger: '.rk-photo', start: 'top bottom', end: 'bottom top', scrub: true } });
     });
     return () => mm.revert();
   }, []);
@@ -41,6 +46,13 @@ export default function Risks() {
             {SIGNS.map(([es, en]) => <li key={es}><T es={es} en={en} /></li>)}
           </ul>
         </div>
+      </div>
+      <div className="wrap">
+        <figure className="rk-photo">
+          <img src="/img/camaron-proceso.webp"
+            alt={l === 'en' ? 'Shrimp in an industrial processing tray' : 'Camarón en bandeja de proceso industrial'}
+            width="1600" height="800" loading="lazy" decoding="async" />
+        </figure>
       </div>
       <div className="wrap rk-close">
         <p><T es="Esto es lo que te ofrecemos." en="Here's what we offer." /></p>

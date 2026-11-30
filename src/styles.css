@@ -139,6 +139,8 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .rk-tags{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:clamp(28px,4vw,40px);padding-top:clamp(20px,3vw,28px);border-top:1px solid rgba(255,255,255,.22)}
 .rk-tags li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#fff}
 .rk-tags li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);flex:none}
+.rk-photo{margin:clamp(48px,7vw,80px) 0 0;overflow:hidden;border-radius:var(--r);aspect-ratio:21/9;background:var(--ink)}
+.rk-photo img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:center}
 
 /* aliado: posicionamiento, sin cifras */
 .gd-in{max-width:62ch}
@@ -147,11 +149,11 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 
 /* confianza: tarjetas de relación comercial (contenido de ejemplo) */
 .ts-head{max-width:54ch}
-.ts-grid{margin-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
-.ts-card{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:clamp(24px,3vw,32px) 0;border-bottom:1px solid var(--line);align-items:start}
-.ts-av{width:64px;height:64px;border-radius:50%;background:var(--sand);color:var(--orange-ink);display:flex;align-items:center;justify-content:center;font:700 17px var(--display)}
-.ts-quote{font-size:18px;max-width:58ch}
-.ts-who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:12px}
+.ts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,28px);margin-top:clamp(32px,5vw,56px)}
+.ts-card{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(26px,3vw,32px);background:var(--sand);border-radius:var(--r)}
+.ts-av{width:56px;height:56px;border-radius:50%;background:#fff;color:var(--orange-ink);display:flex;align-items:center;justify-content:center;font:700 16px var(--display);flex:none}
+.ts-quote{font-size:17px;margin-top:20px;flex:1}
+.ts-who{display:flex;flex-direction:column;gap:2px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);width:100%}
 .ts-who b{font-size:16px}
 .ts-who span{font-size:14px;color:var(--muted)}
 .ts-note{margin-top:22px;font-size:13px;color:var(--muted)}
@@ -204,6 +206,21 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .spec dt{color:var(--muted);font-size:15px}
 .spec dd{margin:0;font-weight:600}
 
+/* preguntas frecuentes */
+.faq-head{max-width:54ch}
+.faq-list{margin-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item h3{margin:0}
+.faq-q{display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;text-align:left;font:700 19px/1.3 var(--display);color:var(--ink);background:none;border:0;padding:clamp(20px,3vw,26px) 0;cursor:pointer}
+.faq-ic{position:relative;width:20px;height:20px;flex:none}
+.faq-ic::before,.faq-ic::after{content:"";position:absolute;top:50%;left:50%;background:var(--orange-ink);transition:transform .3s var(--ease)}
+.faq-ic::before{width:20px;height:2px;transform:translate(-50%,-50%)}
+.faq-ic::after{width:2px;height:20px;transform:translate(-50%,-50%)}
+.faq-q[aria-expanded=true] .faq-ic::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+.faq-a-in{overflow:hidden}
+.faq-a p{color:var(--muted);max-width:62ch;padding-bottom:clamp(20px,3vw,26px)}
+
 /* contacto */
 .sec-cta{background:var(--orange);color:var(--ink-deep)}
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
@@ -238,13 +255,14 @@ footer b{font:700 22px var(--display);color:#fff}
 
 /* tablet y móvil */
 @media (max-width:980px){
-  .pr-head,.pr-body,.rk-grid,.ab-grid,.vp-grid,.ct{grid-template-columns:1fr}
+  .pr-head,.pr-body,.rk-grid,.ab-grid,.vp-grid,.ct,.ts-grid{grid-template-columns:1fr}
   .pr-fig{position:static;order:-1}
   .rk-head{position:static}
   .ab-photo{aspect-ratio:4/3}
   .ab-photo img{object-position:50% 40%}
   .vp-fig{position:static;order:-1}
   .vp-photo{aspect-ratio:16/10}
+  .rk-photo{aspect-ratio:4/3}
   .hw-list{grid-template-columns:1fr;gap:28px}
   .fr2{grid-template-columns:1fr}
 }
