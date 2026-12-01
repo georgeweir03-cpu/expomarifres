@@ -32,6 +32,11 @@ export default function Risks() {
           <h2><Words
             es="¿Qué sucede cuando tu abastecimiento de productos del mar no está garantizado?"
             en="What happens when your seafood supply is not guaranteed?" /></h2>
+          <figure className="rk-photo">
+            <img src="/img/camaron-proceso.webp"
+              alt={l === 'en' ? 'Shrimp in an industrial processing tray' : 'Camarón en bandeja de proceso industrial'}
+              width="800" height="600" loading="lazy" decoding="async" />
+          </figure>
         </div>
         <div className="rk-ans">
           <i className="rk-rule" aria-hidden="true" />
@@ -46,13 +51,6 @@ export default function Risks() {
             {SIGNS.map(([es, en]) => <li key={es}><T es={es} en={en} /></li>)}
           </ul>
         </div>
-      </div>
-      <div className="wrap">
-        <figure className="rk-photo">
-          <img src="/img/camaron-proceso.webp"
-            alt={l === 'en' ? 'Shrimp in an industrial processing tray' : 'Camarón en bandeja de proceso industrial'}
-            width="1600" height="800" loading="lazy" decoding="async" />
-        </figure>
       </div>
       <div className="wrap rk-close">
         <p><T es="Esto es lo que te ofrecemos." en="Here's what we offer." /></p>

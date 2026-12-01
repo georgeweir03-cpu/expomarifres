@@ -44,8 +44,8 @@ export default function Value() {
           </p>
         </div>
         <figure className="vp-fig">
-          <div className="vp-photo"><img src="/img/camaron-tina-ind.webp" alt="Camarón pelado en una tina de proceso industrial" width="1000" height="750" loading="lazy" decoding="async" /></div>
-          <figcaption><T es="Camarón pelado en tina de proceso." en="Peeled shrimp in a process tank." /></figcaption>
+          <div className="vp-photo"><img src="https://images.pexels.com/photos/2714384/pexels-photo-2714384.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Camarón congelado de exportación presentado sobre hielo" width="1000" height="750" loading="lazy" decoding="async" /></div>
+          <figcaption><T es="Camarón congelado, listo para exportación." en="Frozen shrimp, ready for export." /></figcaption>
         </figure>
       </div>
     </section>
