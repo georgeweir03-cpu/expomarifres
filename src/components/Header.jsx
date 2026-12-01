@@ -27,6 +27,7 @@ export default function Header() {
           <div className="lang" role="group" aria-label="Idioma / Language">
             {['es', 'en'].map((x) => <button key={x} type="button" aria-pressed={l === x} onClick={() => setL(x)}>{x.toUpperCase()}</button>)}
           </div>
+          <a className="btn btn-ghost" href="/webinar.html"><T es="Webinar" en="Webinar" /></a>
           <a className="btn btn-pri" href="#contacto"><T es="Contacto" en="Contact" /></a>
         </nav>
       </div>
