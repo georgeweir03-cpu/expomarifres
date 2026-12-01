@@ -88,9 +88,10 @@ export function Footer() {
         <div className="top">
           <div><b>EXPOMARIFRES S.A.</b><br />Mariscos Frescos · Guayaquil, Guayas, Ecuador</div>
           <nav className="fn" aria-label="Pie">
-            <a href="#compradores"><T es="Para compradores" en="For buyers" /></a><a href="#nosotros"><T es="Nosotros" en="About us" /></a>
-            <a href="#productos"><T es="Productos" en="Products" /></a><a href="#empresa"><T es="Historia" en="History" /></a>
-            <a href="#contacto"><T es="Contacto" en="Contact" /></a>
+            <a href="/#compradores"><T es="Para compradores" en="For buyers" /></a><a href="/#nosotros"><T es="Nosotros" en="About us" /></a>
+            <a href="/#productos"><T es="Productos" en="Products" /></a><a href="/#empresa"><T es="Historia" en="History" /></a>
+            <a href="/webinar.html">Webinar</a>
+            <a href="/#contacto"><T es="Contacto" en="Contact" /></a>
           </nav>
         </div>
         <div className="bot"><span>© {new Date().getFullYear()} EXPOMARIFRES S.A.</span><span><T es="Comercio al por mayor de camarón y productos pesqueros" en="Wholesale trade of shrimp and fishery products" /></span></div>
