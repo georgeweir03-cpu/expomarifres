@@ -28,7 +28,6 @@ export default function Risks() {
     <section id="compradores" className="sec-dark rk" ref={r}>
       <div className="wrap rk-grid">
         <div className="rk-col">
-          <p className="eyebrow rv"><T es="El riesgo" en="The risk" /></p>
           <div className="rk-head">
             <h2><Words
               es="¿Qué sucede cuando tu abastecimiento de productos del mar no está garantizado?"

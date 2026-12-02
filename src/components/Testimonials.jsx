@@ -37,9 +37,9 @@ export default function Testimonials() {
           <p className="intro rv"><T es="Cada relación comercial representa una oportunidad para crecer y construir conexiones más allá de las fronteras." en="Every business relationship is an opportunity to grow and build connections across borders." /></p>
         </div>
         <ul className="ts-grid">
-          {DEMO.map((d, n) => (
+          {DEMO.map((d) => (
             <li className="ts-card" key={d.name}>
-              <i className="ts-n" aria-hidden="true">{String(n + 1).padStart(2, '0')}</i>
+              <span className="ts-av" aria-hidden="true">{d.init}</span>
               <p className="ts-quote">"<T es={d.quote[0]} en={d.quote[1]} />"</p>
               <p className="ts-who"><b>{d.name}</b><span><T es={d.role[0]} en={d.role[1]} /></span></p>
             </li>
