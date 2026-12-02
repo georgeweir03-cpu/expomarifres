@@ -31,9 +31,8 @@ export default function Process() {
         <ol className="hw-list">
           {STEPS.map(([h, p], n) => (
             <li className="hw-step" key={h[0]}>
-              <span className="hw-n">{n + 1}</span>
-              <h3><T es={h[0]} en={h[1]} /></h3>
-              <p><T es={p[0]} en={p[1]} /></p>
+              <span className="hw-n">{String(n + 1).padStart(2, '0')}</span>
+              <div><h3><T es={h[0]} en={h[1]} /></h3><p><T es={p[0]} en={p[1]} /></p></div>
             </li>
           ))}
         </ol>
