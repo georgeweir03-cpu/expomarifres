@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { gsap, ScrollTrigger, NO_REDUCE } from './motion.js';
 import { LangProvider, T, useLang } from './lang.jsx';
 import { Words, Arrow } from './ui.jsx';
@@ -112,6 +113,7 @@ function WebinarPage() {
         </section>
       </main>
       <Footer /><WhatsAppFab />
+      <Analytics />
     </div>
   );
 }
