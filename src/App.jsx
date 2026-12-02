@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { gsap, ScrollTrigger, NO_REDUCE } from './motion.js';
 import { LangProvider } from './lang.jsx';
 import Header from './components/Header.jsx';
@@ -59,6 +60,7 @@ export default function App() {
           <Contact />
         </main>
         <Footer /><WhatsAppFab />
+        <Analytics />
       </div>
     </LangProvider>
   );
