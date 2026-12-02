@@ -48,8 +48,8 @@ export function Contact() {
   return (
     <section id="contacto" className="sec-cta" ref={r}>
       <div className="wrap ct">
-        <div>
-          <h2><Words es="Cuéntanos qué producto y qué volumen necesitas" en="Tell us which product and volume you need" /></h2>
+        <div className="ct-msg">
+          <div className="ct-h2w"><h2><Words es="Cuéntanos qué producto y qué volumen necesitas" en="Tell us which product and volume you need" /></h2></div>
           <p className="intro ct-in"><T es="Si eres importador o distribuidor, escríbenos y te respondemos con una cotización." en="If you are an importer or distributor, write to us and we will reply with a quote." /></p>
           <dl className="det ct-in">
             {EMAIL && <div><dt><T es="Correo:" en="Email:" /></dt><dd><a href={'mailto:' + EMAIL}>{EMAIL}</a></dd></div>}

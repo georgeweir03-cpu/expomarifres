@@ -28,6 +28,7 @@ export default function Value() {
     <section id="nosotros" ref={r}>
       <div className="wrap vp-grid">
         <div className="vp-text">
+          <p className="eyebrow rv"><T es="Nuestra propuesta" en="Our approach" /></p>
           <h2><Words es="Productos del mar ecuatorianos que conectan negocios con oportunidades." en="Ecuadorian seafood connecting businesses with opportunities." /></h2>
           <p className="intro rv"><T es="Desde Ecuador hacia mercados internacionales, EXPOMARIFRES conecta negocios con camarones congelados y productos del mar para su comercialización y distribución." en="From Ecuador to international markets, EXPOMARIFRES connects businesses with frozen shrimp and seafood products for commercial distribution." /></p>
           <ul className="vp-list">
@@ -44,7 +45,10 @@ export default function Value() {
           </p>
         </div>
         <figure className="vp-fig">
-          <div className="vp-photo"><img src="https://images.pexels.com/photos/2714384/pexels-photo-2714384.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Camarón congelado de exportación presentado sobre hielo" width="1000" height="750" loading="lazy" decoding="async" /></div>
+          <div className="vp-photo frm">
+            <img src="https://images.pexels.com/photos/2714384/pexels-photo-2714384.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Camarón congelado de exportación presentado sobre hielo" width="1000" height="750" loading="lazy" decoding="async" />
+            <i className="tl" aria-hidden="true" /><i className="br" aria-hidden="true" />
+          </div>
           <figcaption><T es="Camarón congelado, listo para exportación." en="Frozen shrimp, ready for export." /></figcaption>
         </figure>
       </div>

@@ -45,9 +45,9 @@ export default function FAQPage() {
   }, []);
   return (
     <section id="preguntas" ref={r}>
-      <div className="wrap">
+      <div className="wrap faq-grid">
         <div className="faq-head">
-          <h2><Words es="Preguntas frecuentes" en="Frequently asked questions" /></h2>
+          <div className="faq-h2w"><h2><Words es="Preguntas frecuentes" en="Frequently asked questions" /></h2></div>
           <p className="intro rv"><T es="Resolvemos las dudas más comunes sobre nuestros productos y la forma de trabajar con nosotros." en="We answer the most common questions about our products and how to work with us." /></p>
         </div>
         <ul className="faq-list">
