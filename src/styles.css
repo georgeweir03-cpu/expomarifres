@@ -148,27 +148,25 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .rk-close p{font:800 clamp(22px,2.8vw,34px)/1.2 var(--display);max-width:30ch;margin:0}
 .rk-close .btn{margin-top:-28px}
 .rk-tags{margin-top:clamp(40px,5vw,60px);padding-top:clamp(20px,3vw,28px);border-left:1px solid var(--line-a,rgba(224,123,57,.4));padding-left:clamp(20px,3vw,30px)}
-.rk-tags li{display:flex;align-items:baseline;gap:20px;padding:9px 0}
+.rk-tags li{display:flex;align-items:center;gap:16px;padding:9px 0}
 .rk-tags li:nth-child(2){margin-left:22px}
 .rk-tags li:nth-child(3){margin-left:44px}
-.rk-tags .n{font:800 clamp(26px,3vw,38px)/1 var(--display);color:var(--orange);opacity:.55;min-width:46px}
+.rk-tags .b{width:9px;height:9px;background:var(--orange);flex:none}
 .rk-tags span{font-weight:600;font-size:16px;color:#fff}
 .rk-photo{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--teal);align-self:stretch}
 .rk-photo img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* aliado: posicionamiento, sin cifras — mensaje y acción en columnas desiguales */
-.gd-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,6vw,80px);align-items:end}
-.gd-msg{max-width:52ch}
+.gd-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:stretch}
+.gd-msg{max-width:46ch;display:flex;flex-direction:column;justify-content:center}
 .gd h2{color:var(--yellow);max-width:18ch}
-.gd-act{display:flex;flex-direction:column;align-items:stretch;gap:clamp(20px,3vw,28px);padding-top:clamp(18px,2.6vw,26px)}
-.gd-photo{overflow:hidden;aspect-ratio:3/2;background:var(--teal)}
+.gd-cta{margin-top:clamp(28px,4vw,40px);align-self:flex-start}
+.gd-photo{position:relative;overflow:hidden;min-height:280px;background:var(--teal)}
 .gd-photo img{display:block;width:100%;height:100%;object-fit:cover}
-.gd-rule{display:block;width:100%;height:1px;background:rgba(255,255,255,.28)}
-.gd-cta{margin:0;align-self:flex-start}
-@media (max-width:860px){.gd-grid{grid-template-columns:1fr}.gd-act{align-items:stretch}.gd-cta{width:100%;justify-content:center}}
+@media (max-width:860px){.gd-grid{grid-template-columns:1fr}.gd-photo{order:-1;min-height:240px}.gd-cta{width:100%;justify-content:center}}
 
 /* confianza: tarjetas de relación comercial (contenido de ejemplo) */
-.ts-head{max-width:54ch}
+.ts-head{max-width:54ch;margin:0 auto;text-align:center}
 .ts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,28px);margin-top:clamp(32px,5vw,56px)}
 .ts-card{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(26px,3vw,32px);background:var(--sand);border-radius:var(--r);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 .ts-card:hover{transform:translateY(-6px);box-shadow:0 18px 34px -20px rgba(18,55,67,.4)}
@@ -328,7 +326,7 @@ footer b{font:700 22px var(--display);color:#fff}
   .bar nav.open{visibility:visible;opacity:1;transform:none}
   .bar nav a.l{font-size:20px;padding:14px 0;border-bottom:1px solid var(--line)}
   .bar nav a.l::after{display:none}
-  .bar nav .lang{margin:16px 0}.bar nav .btn{width:100%}
+  .bar nav .lang{margin:16px 0}.bar nav .btn{width:100%;margin-top:10px}
   .spec .row{grid-template-columns:1fr;gap:2px}
   h2{max-width:none}
   .hw-cta{width:100%;justify-content:center}
