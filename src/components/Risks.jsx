@@ -43,9 +43,9 @@ export default function Risks() {
               <T es="Tu negocio merece un abastecimiento confiable." en="Your business deserves a reliable supply." />
             </p>
             <ul className="rk-tags rv">
-              {SIGNS.map(([es, en], n) => (
+              {SIGNS.map(([es, en]) => (
                 <li key={es}>
-                  <i className="n" aria-hidden="true">{String(n + 1).padStart(2, '0')}</i>
+                  <i className="b" aria-hidden="true" />
                   <span><T es={es} en={en} /></span>
                 </li>
               ))}

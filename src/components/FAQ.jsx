@@ -12,11 +12,6 @@ const FAQ = [
      'We commercialize frozen shrimp as our main line, as part of our registered activity in the wholesale trade of shrimp and fishery products. Write to us with your inquiry and we will confirm availability.'],
   ],
   [
-    ['¿EXPOMARIFRES trabaja con clientes internacionales?', 'Does EXPOMARIFRES work with international customers?'],
-    ['Sí. Nuestro enfoque es el comercio internacional entre empresas: vendemos en volúmenes comerciales a importadores y distribuidores, no al consumidor final.',
-     'Yes. Our focus is international business-to-business trade: we sell in commercial volumes to importers and distributors, not to individual consumers.'],
-  ],
-  [
     ['¿Puedo solicitar volúmenes comerciales de camarón congelado?', 'Can I request commercial volumes of frozen shrimp?'],
     ['Sí, puedes solicitarnos camarón congelado en volúmenes comerciales. Cuéntanos la cantidad y el destino que necesitas y te respondemos con la información correspondiente.',
      'Yes, you can request frozen shrimp in commercial volumes. Tell us the quantity and destination you need, and we will reply with the corresponding information.'],
