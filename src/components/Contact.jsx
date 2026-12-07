@@ -8,7 +8,7 @@ const EMAIL = import.meta.env.VITE_CONTACT_EMAIL || '';
 const WA = import.meta.env.VITE_CONTACT_WHATSAPP || '';
 const waUrl = 'https://wa.me/' + WA.replace(/\D/g, '');
 const MSG = {
-  es: { missing: 'El envío por correo aún no está configurado. Intenta de nuevo más tarde.', need: 'Completa los campos requeridos con un correo válido para enviar tu consulta.', ok: 'Abriendo tu programa de correo…', subject: 'Consulta comercial desde la web' },
+  es: { missing: 'El envío por correo aún no está configurado. Inténtelo de nuevo más tarde.', need: 'Complete los campos requeridos con un correo válido para enviar su consulta.', ok: 'Abriendo su programa de correo…', subject: 'Consulta comercial desde la web' },
   en: { missing: 'Email sending is not set up yet. Please try again later.', need: 'Please fill in the required fields with a valid email to send your inquiry.', ok: 'Opening your email app…', subject: 'Commercial inquiry from the website' },
 };
 export function Contact() {
@@ -49,8 +49,8 @@ export function Contact() {
     <section id="contacto" className="sec-cta" ref={r}>
       <div className="wrap ct">
         <div className="ct-msg">
-          <div className="ct-h2w"><h2><Words es="Cuéntanos qué producto y qué volumen necesitas" en="Tell us which product and volume you need" /></h2></div>
-          <p className="intro ct-in"><T es="Si eres importador o distribuidor, escríbenos y te respondemos con una cotización." en="If you are an importer or distributor, write to us and we will reply with a quote." /></p>
+          <div className="ct-h2w"><h2><Words es="Cuéntenos qué producto y qué volumen necesita" en="Tell us which product and volume you need" /></h2></div>
+          <p className="intro ct-in"><T es="Si es importador o distribuidor, escríbanos y le respondemos con una cotización." en="If you are an importer or distributor, write to us and we will reply with a quote." /></p>
           <dl className="det ct-in">
             {EMAIL && <div><dt><T es="Correo:" en="Email:" /></dt><dd><a href={'mailto:' + EMAIL}>{EMAIL}</a></dd></div>}
             {WA && <div><dt>WhatsApp:</dt><dd><a href={waUrl} target="_blank" rel="noopener noreferrer">{WA}</a></dd></div>}
@@ -63,7 +63,7 @@ export function Contact() {
             <div><label htmlFor="co"><T es="Empresa" en="Company" /></label><input id="co" name="company" type="text" autoComplete="organization" required /></div>
           </div>
           <div className="fr2">
-            <div><label htmlFor="c"><T es="Tu correo" en="Your email" /></label><input id="c" name="email" type="email" autoComplete="email" required /></div>
+            <div><label htmlFor="c"><T es="Su correo" en="Your email" /></label><input id="c" name="email" type="email" autoComplete="email" required /></div>
             <div><label htmlFor="pa"><T es="País" en="Country" /></label><input id="pa" name="country" type="text" autoComplete="country-name" required /></div>
           </div>
           <div>
@@ -73,7 +73,7 @@ export function Contact() {
               {PRODUCT_OPTIONS.map((o, n) => <option key={n} value={n === PRODUCT_OPTIONS.length - 1 ? '__other__' : o[i]}>{o[i]}</option>)}
             </select>
           </div>
-          <div><label htmlFor="m"><T es="Volumen y detalles de tu consulta" en="Volume and details of your inquiry" /></label><textarea id="m" name="message" required /></div>
+          <div><label htmlFor="m"><T es="Volumen y detalles de su consulta" en="Volume and details of your inquiry" /></label><textarea id="m" name="message" required /></div>
           <div><button className="btn btn-dark" type="submit"><T es="Enviar consulta" en="Send inquiry" /><Arrow /></button></div>
           <p id="status" role="status" aria-live="polite" className={st?.err ? 'err' : ''}>{st ? MSG[l][st.k] : ''}</p>
         </form>

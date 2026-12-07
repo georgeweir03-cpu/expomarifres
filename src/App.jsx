@@ -7,7 +7,7 @@ import Hero from './components/Hero.jsx';
 import Risks from './components/Risks.jsx';
 import Value from './components/Value.jsx';
 import Guide from './components/Guide.jsx';
-import Testimonials from './components/Testimonials.jsx';
+import Certifications from './components/Certifications.jsx';
 import Marquee from './components/Marquee.jsx';
 import Products from './components/Products.jsx';
 import Vision from './components/Vision.jsx';
@@ -50,7 +50,7 @@ export default function App() {
           <Risks />
           <Value />
           <Guide />
-          <Testimonials />
+          <Certifications />
           <Marquee />
           <Products />
           <Vision />

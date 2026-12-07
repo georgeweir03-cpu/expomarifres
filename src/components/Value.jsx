@@ -46,7 +46,7 @@ export default function Value() {
         </div>
         <figure className="vp-fig">
           <div className="vp-photo frm">
-            <img src="https://images.pexels.com/photos/2714384/pexels-photo-2714384.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Camarón congelado de exportación presentado sobre hielo" width="1000" height="750" loading="lazy" decoding="async" />
+            <img src="/img/frozen-export.webp" alt="Camarón congelado listo para exportación" width="900" height="1125" loading="lazy" decoding="async" />
             <i className="tl" aria-hidden="true" /><i className="br" aria-hidden="true" />
           </div>
           <figcaption><T es="Camarón congelado, listo para exportación." en="Frozen shrimp, ready for export." /></figcaption>

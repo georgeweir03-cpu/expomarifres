@@ -5,17 +5,17 @@ import { Words } from '../ui.jsx';
 
 // Solo se describe lo que está documentado: camarón congelado y actividad en productos pesqueros.
 const ITEMS = [
-  { img: '/img/cajas.webp', alt: ['Camarón pelado en cajas de planta', 'Peeled shrimp in plant crates'],
-    h: ['Camarón congelado', 'Frozen shrimp'],
-    p: ['Nuestra línea de exportación según los registros comerciales, en volúmenes comerciales.', 'Our export line according to trade records, in commercial volumes.'],
-    cap: ['Camarón pelado en cajas de planta.', 'Peeled shrimp in plant crates.'] },
-  { img: '/img/proceso.webp', alt: ['Equipo de planta en la sala de proceso', 'Plant team in the processing room'],
+  { img: '/img/plant-work.webp', alt: ['Proceso de lavado y clasificación del camarón en planta', 'Shrimp washing and grading process at the plant'],
     h: ['Trabajo en planta', 'Plant work'],
-    p: ['Parte del producto pasa por nuestra sala de proceso, donde el equipo pela el camarón.', 'Part of the product goes through our processing room, where the team peels the shrimp.'],
-    cap: ['Equipo de planta en la sala de proceso.', 'Plant team in the processing room.'] },
-  { img: '/img/portada-1100.webp', alt: ['Camarón sobre hielo en una caja azul', 'Shrimp on ice in a blue crate'],
+    p: ['El producto pasa por nuestra sala de proceso, donde se lava, clasifica y controla antes de su empaque.', 'Our product goes through our processing room, where it is washed, graded and checked before packing.'],
+    cap: ['Proceso de lavado y clasificación en planta.', 'Washing and grading process at the plant.'] },
+  { img: '/img/frozen-shrimp.webp', alt: ['Camarón congelado a granel, listo para exportación', 'Bulk frozen shrimp, ready for export'],
+    h: ['Camarón congelado', 'Frozen shrimp'],
+    p: ['Nuestra línea principal de exportación según los registros comerciales, en volúmenes comerciales.', 'Our main export line according to trade records, in commercial volumes.'],
+    cap: ['Camarón congelado a granel.', 'Bulk frozen shrimp.'] },
+  { img: '/img/other-seafood.webp', alt: ['Variedad de productos del mar sobre hielo', 'A variety of seafood products on ice'],
     h: ['Otros productos pesqueros', 'Other fishery products'],
-    p: ['La actividad registrada incluye productos pesqueros además del camarón. Consúltanos la disponibilidad.', 'Our registered activity includes fishery products besides shrimp. Ask us about availability.'],
+    p: ['La actividad registrada incluye productos pesqueros además del camarón. Consúltenos la disponibilidad.', 'Our registered activity includes fishery products besides shrimp. Ask us about availability.'],
     cap: ['Imagen de referencia.', 'Reference image.'] },
 ];
 
@@ -55,7 +55,7 @@ export default function Products() {
       <div className="wrap pr">
         <div className="pr-head rv">
           <h2><Words es="Camarón y productos del mar para quien compra en volumen" en="Shrimp and seafood for buyers who purchase in volume" /></h2>
-          <p className="intro"><T es="Elige una línea para ver más. Cuéntanos qué necesitas y te respondemos con una cotización." en="Choose a line to see more. Tell us what you need and we will reply with a quote." /></p>
+          <p className="intro"><T es="Elija una línea para ver más. Cuéntenos qué necesita y le respondemos con una cotización." en="Choose a line to see more. Tell us what you need and we will reply with a quote." /></p>
         </div>
         <div className="pr-body">
           <ul className="pl-list">

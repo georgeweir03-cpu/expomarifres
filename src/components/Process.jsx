@@ -5,9 +5,9 @@ import { Words, Arrow } from '../ui.jsx';
 
 // Describe el proceso comercial real: el mismo que ofrece el formulario de contacto. No se inventan pasos.
 const STEPS = [
-  [['Escríbenos', 'Write to us'], ['Cuéntanos qué producto y qué volumen necesitas, por el formulario o por WhatsApp.', 'Tell us what product and volume you need, through the form or WhatsApp.']],
-  [['Revisamos tu consulta', 'We review your inquiry'], ['Confirmamos disponibilidad y condiciones para tu pedido.', 'We confirm availability and terms for your order.']],
-  [['Te respondemos con una cotización', 'We reply with a quote'], ['Recibes una respuesta directa de la empresa, sin intermediarios.', 'You get a direct reply from the company, with no intermediaries.']],
+  [['Escríbanos', 'Write to us'], ['Cuéntenos qué producto y qué volumen necesita, por el formulario o por WhatsApp.', 'Tell us what product and volume you need, through the form or WhatsApp.']],
+  [['Revisamos su consulta', 'We review your inquiry'], ['Confirmamos disponibilidad y condiciones para su pedido.', 'We confirm availability and terms for your order.']],
+  [['Le respondemos con una cotización', 'We reply with a quote'], ['Recibe una respuesta directa de la empresa, sin intermediarios.', 'You get a direct reply from the company, with no intermediaries.']],
 ];
 
 export default function Process() {
@@ -25,7 +25,7 @@ export default function Process() {
       <div className="wrap">
         <div className="hw-head">
           <h2><Words es="Cómo trabajamos" en="How we work" /></h2>
-          <p className="intro rv"><T es="Tres pasos entre tu primera consulta y tu cotización." en="Three steps between your first inquiry and your quote." /></p>
+          <p className="intro rv"><T es="Tres pasos entre su primera consulta y su cotización." en="Three steps between your first inquiry and your quote." /></p>
         </div>
         <i className="hw-rule" aria-hidden="true" />
         <ol className="hw-list">

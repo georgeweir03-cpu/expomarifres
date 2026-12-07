@@ -8,22 +8,22 @@ import { Words } from '../ui.jsx';
 const FAQ = [
   [
     ['¿Qué productos comercializa EXPOMARIFRES?', 'What products does EXPOMARIFRES commercialize?'],
-    ['Comercializamos camarón congelado como nuestra línea principal, dentro de nuestra actividad registrada de comercio al por mayor de camarón y productos pesqueros. Escríbenos tu consulta y te confirmamos la disponibilidad.',
+    ['Comercializamos camarón congelado como nuestra línea principal, dentro de nuestra actividad registrada de comercio al por mayor de camarón y productos pesqueros. Escríbanos su consulta y le confirmamos la disponibilidad.',
      'We commercialize frozen shrimp as our main line, as part of our registered activity in the wholesale trade of shrimp and fishery products. Write to us with your inquiry and we will confirm availability.'],
   ],
   [
     ['¿Puedo solicitar volúmenes comerciales de camarón congelado?', 'Can I request commercial volumes of frozen shrimp?'],
-    ['Sí, puedes solicitarnos camarón congelado en volúmenes comerciales. Cuéntanos la cantidad y el destino que necesitas y te respondemos con la información correspondiente.',
+    ['Sí, puede solicitarnos camarón congelado en volúmenes comerciales. Cuéntenos la cantidad y el destino que necesita y le respondemos con la información correspondiente.',
      'Yes, you can request frozen shrimp in commercial volumes. Tell us the quantity and destination you need, and we will reply with the corresponding information.'],
   ],
   [
     ['¿Cómo puedo solicitar una cotización?', 'How can I request a quotation?'],
-    ['Completa el formulario de contacto o escríbenos por WhatsApp indicando el producto y el volumen que necesitas. Te respondemos directamente con una cotización.',
+    ['Complete el formulario de contacto o escríbanos por WhatsApp indicando el producto y el volumen que necesita. Le respondemos directamente con una cotización.',
      'Fill out the contact form or write to us on WhatsApp, indicating the product and volume you need. We will reply directly with a quote.'],
   ],
   [
     ['¿Cómo puedo establecer una relación comercial con EXPOMARIFRES?', 'How can I establish a business relationship with EXPOMARIFRES?'],
-    ['Escríbenos contándonos sobre tu negocio y lo que buscas. A partir de tu primera consulta, revisamos la información y construimos la relación comercial paso a paso, con trato directo y claridad en cada cotización.',
+    ['Escríbanos contándonos sobre su negocio y lo que busca. A partir de su primera consulta, revisamos la información y construimos la relación comercial paso a paso, con trato directo y claridad en cada cotización.',
      'Write to us about your business and what you are looking for. From your first inquiry, we review the details and build the business relationship step by step, with direct dealings and clarity in every quote.'],
   ],
 ];

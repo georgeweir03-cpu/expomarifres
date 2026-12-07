@@ -30,17 +30,17 @@ export default function Risks() {
         <div className="rk-col">
           <div className="rk-head">
             <h2><Words
-              es="¿Qué sucede cuando tu abastecimiento de productos del mar no está garantizado?"
+              es="¿Qué ocurre cuando el abastecimiento de productos del mar no está garantizado?"
               en="What happens when your seafood supply is not guaranteed?" /></h2>
           </div>
           <div className="rk-ans">
             <i className="rk-rule" aria-hidden="true" />
             <p className="intro rv">
-              <T es="Un suministro irregular, la calidad inconsistente y la falta de disponibilidad pueden afectar las operaciones de tu negocio y la confianza de tus clientes."
+              <T es="Un suministro irregular, la calidad inconsistente y la falta de disponibilidad pueden afectar sus operaciones y la confianza de sus clientes."
                  en="Inconsistent supply, varying product quality and limited availability can disrupt your operations and affect your customers' trust." />
             </p>
             <p className="intro rv rk-bridge">
-              <T es="Tu negocio merece un abastecimiento confiable." en="Your business deserves a reliable supply." />
+              <T es="Su negocio merece un abastecimiento confiable." en="Your business deserves a reliable supply." />
             </p>
             <ul className="rk-tags rv">
               {SIGNS.map(([es, en]) => (
@@ -58,7 +58,7 @@ export default function Risks() {
         </figure>
       </div>
       <div className="wrap rk-close">
-        <p><T es="Esto es lo que te ofrecemos." en="Here's what we offer." /></p>
+        <p><T es="Esto es lo que le ofrecemos." en="Here's what we offer." /></p>
         <a className="btn btn-line" href="#nosotros"><T es="Conoce nuestra propuesta" en="See what we offer" /><Arrow /></a>
       </div>
     </section>

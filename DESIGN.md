@@ -1,9 +1,9 @@
 # DESIGN.md – EXPOMARIFRES S.A. (v4)
 
-Dirección: sobria, comercial y B2B. Una sola foto de portada a todo ancho con el titular anclado abajo a la izquierda; el resto es calmado y se diferencia por composición, no por decoración.
+Dirección: sobria, comercial y B2B. Portada en dos columnas (foto de camarón a sangre completa + panel de contenido), con el camarón como protagonista desde el primer momento; el resto es calmado y se diferencia por composición, no por decoración.
 
 ## Orden narrativo
-Portada → cinta de mercados → Productos (selector con foto) → Para compradores (dificultades) → Empresa → Contacto.
+Portada (foto + panel) → Para compradores (dificultades) → Nosotros (propuesta de valor) → Aliado comercial → Certificaciones → cinta de mercados → Productos (selector con foto, orden: planta → congelado → otros) → Empresa → Preguntas frecuentes → Contacto.
 
 ## Color (`:root` en `styles.css`)
 Los del logo: naranja #E07B39, amarillo #F5D94A, azul verdoso #17414F / #0B242E; fondos #FCFAF6 y #F4ECDD. Texto sobre naranja siempre en #0B242E (el blanco no cumple 4.5:1). El logo va sobre fondo blanco.
@@ -17,7 +17,8 @@ Radio de 2 px en fotos y campos; botones en píldora. Estructura con líneas fin
 ## Movimiento (GSAP; todo se desactiva con "reducir movimiento")
 | Lugar | Efecto |
 |---|---|
-| Portada | Cortina que sube, foto que se asienta (zoom), titular palabra por palabra; al hacer scroll, la foto se desplaza más lento y el texto se aparta |
+| Portada | Cortina que sube, foto que se asienta (zoom), titular palabra por palabra, botones y ficha de datos en cascada; al hacer scroll, la foto se desplaza más lento (paralaje sutil dentro de su columna) |
+| Certificaciones | Cada sello aparece en cascada al entrar en pantalla; en reposo los logos están en escala de grises y toman color al pasar el cursor |
 | Cinta | Bucle continuo que se acelera con la velocidad del scroll |
 | Productos | Líneas que se trazan; al elegir una línea la foto entra con barrido lateral |
 | Compradores | Cada dificultad se enciende al cruzar el centro de la pantalla; una línea amarilla marca el avance |
@@ -27,4 +28,4 @@ Radio de 2 px en fotos y campos; botones en píldora. Estructura con líneas fin
 Regla: un efecto distinto por función; la aparición simple (`.rv`) solo se usa en la introducción de Productos.
 
 ## Contenido
-Solo datos verificados. Los destinos son los de `src/data.js`. Las dificultades de la sección "Para compradores" son generales del sector, no promesas de la empresa. No se publican clientes, cifras ni certificaciones.
+Solo datos verificados. Los destinos son los de `src/data.js`. Las dificultades de la sección "Para compradores" son generales del sector, no promesas de la empresa. No se publican clientes ni cifras. Las certificaciones mostradas (`Certifications.jsx`, logos en `public/img/certs/`) son las entregadas por la empresa; no se agregan sellos nuevos ni se modifican sus logotipos.
