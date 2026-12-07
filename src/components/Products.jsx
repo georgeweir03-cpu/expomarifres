@@ -11,7 +11,7 @@ const ITEMS = [
     cap: ['Proceso de lavado y clasificación en planta.', 'Washing and grading process at the plant.'] },
   { img: '/img/frozen-shrimp.webp', alt: ['Camarón congelado a granel, listo para exportación', 'Bulk frozen shrimp, ready for export'],
     h: ['Camarón congelado', 'Frozen shrimp'],
-    p: ['Nuestra línea principal de exportación según los registros comerciales, en volúmenes comerciales.', 'Our main export line according to trade records, in commercial volumes.'],
+    p: ['Nuestra línea principal de exportación, en volúmenes comerciales y en cadena de frío hasta su despacho.', 'Our main export line, in commercial volumes and under cold-chain control until dispatch.'],
     cap: ['Camarón congelado a granel.', 'Bulk frozen shrimp.'] },
   { img: '/img/other-seafood.webp', alt: ['Variedad de productos del mar sobre hielo', 'A variety of seafood products on ice'],
     h: ['Otros productos pesqueros', 'Other fishery products'],

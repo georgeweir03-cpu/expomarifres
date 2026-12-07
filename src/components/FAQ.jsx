@@ -8,8 +8,8 @@ import { Words } from '../ui.jsx';
 const FAQ = [
   [
     ['¿Qué productos comercializa EXPOMARIFRES?', 'What products does EXPOMARIFRES commercialize?'],
-    ['Comercializamos camarón congelado como nuestra línea principal, dentro de nuestra actividad registrada de comercio al por mayor de camarón y productos pesqueros. Escríbanos su consulta y le confirmamos la disponibilidad.',
-     'We commercialize frozen shrimp as our main line, as part of our registered activity in the wholesale trade of shrimp and fishery products. Write to us with your inquiry and we will confirm availability.'],
+    ['Nuestra línea principal es el camarón congelado; también comercializamos otros productos pesqueros. Escríbanos su consulta y le confirmamos la disponibilidad.',
+     'Our main line is frozen shrimp; we also commercialize other fishery products. Write to us with your inquiry and we will confirm availability.'],
   ],
   [
     ['¿Puedo solicitar volúmenes comerciales de camarón congelado?', 'Can I request commercial volumes of frozen shrimp?'],

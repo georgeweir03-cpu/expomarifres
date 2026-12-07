@@ -28,13 +28,13 @@ export default function Hero() {
           <picture>
             <source media="(max-width: 700px)" srcSet="/img/hero-wide.webp" />
             <source media="(max-width: 1200px)" srcSet="/img/hero-tablet.webp" />
-            <img src="/img/hero-main.webp" alt="" width="1300" height="1623" fetchPriority="high" decoding="async" />
+            <img src="/img/hero-main.webp" alt="" width="1100" height="1375" fetchPriority="high" decoding="async" />
           </picture>
         </figure>
         <div className="hero-content">
           <p className="eyebrow hf"><T es="Desde 2008 · Guayaquil, Ecuador" en="Since 2008 · Guayaquil, Ecuador" /></p>
           <h1 id="h1"><Words es="Camarón congelado ecuatoriano en volúmenes comerciales" en="Ecuadorian Frozen Shrimp at Commercial Scale" /></h1>
-          <p className="lead hf"><T es="Camarón y productos del mar del Ecuador, listos para su comercialización y distribución internacional." en="Shrimp and seafood from Ecuador, ready for international commercialization and distribution." /></p>
+          <p className="lead hf"><T es="Camarón y productos del mar del Ecuador, con el respaldo de una empresa establecida desde 2008." en="Shrimp and seafood from Ecuador, backed by a company established since 2008." /></p>
           <div className="btns hf">
             <a className="btn btn-pri" href="#productos"><T es="Explore nuestra variedad" en="Explore our variety" /><Arrow /></a>
             <a className="btn btn-line" href="#contacto"><T es="Solicitar información comercial" en="Request commercial information" /></a>

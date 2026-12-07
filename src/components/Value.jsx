@@ -30,7 +30,7 @@ export default function Value() {
         <div className="vp-text">
           <p className="eyebrow rv"><T es="Nuestra propuesta" en="Our approach" /></p>
           <h2><Words es="Productos del mar ecuatorianos que conectan negocios con oportunidades." en="Ecuadorian seafood connecting businesses with opportunities." /></h2>
-          <p className="intro rv"><T es="Desde Ecuador hacia mercados internacionales, EXPOMARIFRES conecta negocios con camarones congelados y productos del mar para su comercialización y distribución." en="From Ecuador to international markets, EXPOMARIFRES connects businesses with frozen shrimp and seafood products for commercial distribution." /></p>
+          <p className="intro rv"><T es="EXPOMARIFRES conecta a importadores y distribuidores con camarón congelado y productos del mar de origen ecuatoriano, en volúmenes pensados para el negocio." en="EXPOMARIFRES connects importers and distributors with frozen shrimp and seafood of Ecuadorian origin, in volumes built for business." /></p>
           <ul className="vp-list">
             {VALUE.map(([h, p], n) => (
               <li className="vp-item" key={h[0]}>
