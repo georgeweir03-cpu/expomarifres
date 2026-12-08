@@ -49,8 +49,8 @@ export function Contact() {
     <section id="contacto" className="sec-cta" ref={r}>
       <div className="wrap ct">
         <div className="ct-msg">
-          <div className="ct-h2w"><h2><Words es="Cuéntenos qué producto y qué volumen necesita" en="Tell us which product and volume you need" /></h2></div>
-          <p className="intro ct-in"><T es="Si es importador o distribuidor, escríbanos y le respondemos con una cotización." en="If you are an importer or distributor, write to us and we will reply with a quote." /></p>
+          <div className="ct-h2w"><h2><Words es="Conecte su negocio con productos pesqueros ecuatorianos" en="Connect your business with Ecuadorian fishery products" /></h2></div>
+          <p className="intro ct-in"><T es="Si representa a una empresa importadora o distribuidora interesada en camarón congelado u otros productos pesqueros, comparta sus requerimientos y permita que evaluemos su solicitud." en="If you represent an importing or distribution company interested in frozen shrimp or other fishery products, share your requirements and let us evaluate your request." /></p>
           <dl className="det ct-in">
             {EMAIL && <div><dt><T es="Correo:" en="Email:" /></dt><dd><a href={'mailto:' + EMAIL}>{EMAIL}</a></dd></div>}
             {WA && <div><dt>WhatsApp:</dt><dd><a href={waUrl} target="_blank" rel="noopener noreferrer">{WA}</a></dd></div>}
@@ -59,22 +59,22 @@ export function Contact() {
         </div>
         <form className="form" noValidate onSubmit={submit}>
           <div className="fr2">
-            <div><label htmlFor="n"><T es="Nombre" en="Name" /></label><input id="n" name="name" type="text" autoComplete="name" required /></div>
-            <div><label htmlFor="co"><T es="Empresa" en="Company" /></label><input id="co" name="company" type="text" autoComplete="organization" required /></div>
+            <div><label htmlFor="n"><T es="Nombre" en="Name" /></label><input id="n" name="name" type="text" autoComplete="name" placeholder={l === 'en' ? 'Enter your full name' : 'Ingrese su nombre completo'} required /></div>
+            <div><label htmlFor="co"><T es="Empresa" en="Company" /></label><input id="co" name="company" type="text" autoComplete="organization" placeholder={l === 'en' ? 'Your company name' : 'Nombre de su empresa'} required /></div>
           </div>
           <div className="fr2">
-            <div><label htmlFor="c"><T es="Su correo" en="Your email" /></label><input id="c" name="email" type="email" autoComplete="email" required /></div>
-            <div><label htmlFor="pa"><T es="País" en="Country" /></label><input id="pa" name="country" type="text" autoComplete="country-name" required /></div>
+            <div><label htmlFor="c"><T es="Correo electrónico" en="Email" /></label><input id="c" name="email" type="email" autoComplete="email" placeholder={l === 'en' ? 'Your corporate email' : 'Su correo corporativo'} required /></div>
+            <div><label htmlFor="pa"><T es="País" en="Country" /></label><input id="pa" name="country" type="text" autoComplete="country-name" placeholder={l === 'en' ? 'Select your country' : 'Seleccione su país'} required /></div>
           </div>
           <div>
             <label htmlFor="pr"><T es="Producto de interés" en="Product of interest" /></label>
             <select id="pr" name="product" defaultValue="" required>
-              <option value="" disabled><T es="Selecciona un producto" en="Select a product" /></option>
+              <option value="" disabled><T es="Seleccione el producto que desea consultar" en="Select the product you'd like to ask about" /></option>
               {PRODUCT_OPTIONS.map((o, n) => <option key={n} value={n === PRODUCT_OPTIONS.length - 1 ? '__other__' : o[i]}>{o[i]}</option>)}
             </select>
           </div>
-          <div><label htmlFor="m"><T es="Volumen y detalles de su consulta" en="Volume and details of your inquiry" /></label><textarea id="m" name="message" required /></div>
-          <div><button className="btn btn-dark" type="submit"><T es="Enviar consulta" en="Send inquiry" /><Arrow /></button></div>
+          <div><label htmlFor="m"><T es="Volumen y detalles de su solicitud" en="Volume and details of your request" /></label><textarea id="m" name="message" placeholder={l === 'en' ? 'Describe the volume required and the details of your order' : 'Describa el volumen requerido y las características de su pedido'} required /></div>
+          <div><button className="btn btn-dark" type="submit"><T es="Enviar solicitud" en="Send request" /><Arrow /></button></div>
           <p id="status" role="status" aria-live="polite" className={st?.err ? 'err' : ''}>{st ? MSG[l][st.k] : ''}</p>
         </form>
       </div>
@@ -89,12 +89,12 @@ export function Footer() {
           <div><b>EXPOMARIFRES S.A.</b><br />Mariscos Frescos · Guayaquil, Guayas, Ecuador</div>
           <nav className="fn" aria-label="Pie">
             <a href="/#compradores"><T es="Para compradores" en="For buyers" /></a><a href="/#nosotros"><T es="Nosotros" en="About us" /></a>
-            <a href="/#productos"><T es="Productos" en="Products" /></a><a href="/#empresa"><T es="Historia" en="History" /></a>
+            <a href="/#productos"><T es="Productos" en="Products" /></a><a href="/#empresa"><T es="Nuestra historia" en="Our history" /></a>
             <a href="/webinar.html">Webinar</a>
             <a href="/#contacto"><T es="Contacto" en="Contact" /></a>
           </nav>
         </div>
-        <div className="bot"><span>© {new Date().getFullYear()} EXPOMARIFRES S.A.</span><span><T es="Comercio al por mayor de camarón y productos pesqueros" en="Wholesale trade of shrimp and fishery products" /></span></div>
+        <div className="bot"><span>© {new Date().getFullYear()} EXPOMARIFRES S.A.</span><span><T es="Comercio mayorista de camarón y productos pesqueros" en="Wholesale trade of shrimp and fishery products" /></span></div>
       </div>
     </footer>
   );

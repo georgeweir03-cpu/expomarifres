@@ -28,7 +28,7 @@ export default function Hero() {
           <picture>
             <source media="(max-width: 700px)" srcSet="/img/hero-wide.webp" />
             <source media="(max-width: 1200px)" srcSet="/img/hero-tablet.webp" />
-            <img src="/img/hero-main.webp" alt="" width="1100" height="1375" fetchPriority="high" decoding="async" />
+            <img src="/img/hero-main.webp" alt="" width="1150" height="1404" fetchPriority="high" decoding="async" />
           </picture>
         </figure>
         <div className="hero-content">

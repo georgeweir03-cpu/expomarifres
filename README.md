@@ -1,4 +1,4 @@
-# EXPOMARIFRES S.A. – Sitio web (v4)
+# EXPOMARIFRES S.A. – Sitio web (v5)
 
 Sitio bilingüe (ES/EN) en React 18 + Vite 5 + GSAP 3 (ScrollTrigger). Sin otras dependencias.
 
@@ -38,7 +38,7 @@ Sin correo, el formulario avisa que el envío no está configurado y no se muest
 - Portada: `hero-main.webp` (escritorio), `hero-tablet.webp` (tablet) y `hero-wide.webp` (recorte horizontal para móvil). Se cambian por archivos con el mismo nombre; si el encuadre cambia mucho, ajustar también `object-position` en `.hero-fig img` (`src/styles.css`).
 - Productos (`Products.jsx`): `plant-work.webp` (trabajo en planta), `frozen-shrimp.webp` (camarón congelado), `other-seafood.webp` (otros productos pesqueros).
 - Nuestra Historia (`About.jsx`): `team.webp`. Nosotros (`Value.jsx`): `frozen-export.webp`.
-- Otras: `riesgo.webp`, `compromiso.webp` (fotos propias de la empresa, sin cambios).
+- Para compradores (`Risks.jsx`): `risks-shrimp.webp`. Aliado comercial (`Guide.jsx`): `compromiso.webp`.
 - Certificaciones (`Certifications.jsx`): logos reales en `public/img/certs/` (fda, haccp, gmp, ce, dipoa, inp-ecuador, magap). No modificar estos archivos: son sellos oficiales de la empresa.
 
 ## Pendiente cuando se conozca el dominio

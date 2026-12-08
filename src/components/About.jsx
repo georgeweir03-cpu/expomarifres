@@ -7,9 +7,9 @@ import { yearsSince2008 } from '../data.js';
 const SPEC = [
   [['Razón social', 'Legal name'], ['EXPOMARIFRES S.A.']],
   [['Nombre comercial', 'Trade name'], ['Mariscos Frescos']],
-  [['Fundación', 'Incorporated'], ['12 de marzo de 2008', 'March 12, 2008']],
-  [['Sede', 'Headquarters'], ['Guayaquil, Guayas, Ecuador']],
-  [['Actividad', 'Activity'], ['Comercio al por mayor de camarón y productos pesqueros', 'Wholesale trade of shrimp and fishery products']],
+  [['Fecha de constitución', 'Date of incorporation'], ['12 de marzo de 2008', 'March 12, 2008']],
+  [['Ubicación', 'Location'], ['Guayaquil, Guayas, Ecuador']],
+  [['Actividad económica', 'Economic activity'], ['Comercio al por mayor de camarón y productos pesqueros', 'Wholesale trade of shrimp and fishery products']],
 ];
 const V = ([es, en]) => <T es={es} en={en ?? es} />;
 
@@ -47,9 +47,9 @@ export default function About() {
         </figure>
         <div className="ab-text">
           <p className="eyebrow rv"><T es="Nuestra historia" en="Our history" /></p>
-          <h2><Words es="Una empresa guayaquileña con vocación exportadora" en="A Guayaquil company with an export focus" /></h2>
-          <p className="intro"><T es="Constituida el 12 de marzo de 2008 en Guayaquil, EXPOMARIFRES S.A. opera en el comercio mayorista de camarón y productos pesqueros. Nuestro enfoque es el comercio internacional entre empresas: vendemos en volúmenes comerciales a importadores y distribuidores, no al consumidor final." en="Incorporated on March 12, 2008 in Guayaquil, EXPOMARIFRES S.A. operates in the wholesale trade of shrimp and fishery products. We focus on international business-to-business trade: we sell in commercial volumes to importers and distributors, not to individual consumers." /></p>
-          <div className="years"><b data-years={yearsSince2008()}>{yearsSince2008()}</b><span><T es="años desde la constitución de la empresa" en="years since the company was incorporated" /></span></div>
+          <h2><Words es="Una empresa ecuatoriana con trayectoria en el comercio de productos pesqueros." en="An Ecuadorian company with a track record in the fishery products trade." /></h2>
+          <p className="intro"><T es="Constituida el 12 de marzo de 2008 en Guayaquil, EXPOMARIFRES S.A. (Mariscos Frescos) desarrolla el comercio mayorista de camarón y productos pesqueros, orientado al comercio entre empresas: conectamos la oferta pesquera ecuatoriana con importadores y distribuidores en mercados internacionales." en="Incorporated on March 12, 2008 in Guayaquil, EXPOMARIFRES S.A. (Mariscos Frescos) carries out the wholesale trade of shrimp and fishery products, focused on business-to-business trade: we connect Ecuadorian fishery products with importers and distributors in international markets." /></p>
+          <div className="years"><b data-years={yearsSince2008()}>{yearsSince2008()}</b><span><T es="años de trayectoria empresarial desde su constitución" en="years in business since incorporation" /></span></div>
           <div className="spec">
             <h3><T es="Ficha de la empresa" en="Company profile" /></h3>
             <dl>{SPEC.map(([k, v]) => <div className="row" key={k[0]}><i className="ln" aria-hidden="true" /><dt>{V(k)}</dt><dd>{V(v)}</dd></div>)}</dl>

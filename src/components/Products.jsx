@@ -5,18 +5,18 @@ import { Words } from '../ui.jsx';
 
 // Solo se describe lo que está documentado: camarón congelado y actividad en productos pesqueros.
 const ITEMS = [
-  { img: '/img/plant-work.webp', alt: ['Proceso de lavado y clasificación del camarón en planta', 'Shrimp washing and grading process at the plant'],
+  { img: '/img/plant-work.webp', alt: ['Procesos de lavado y clasificación del camarón en planta', 'Shrimp washing and grading process at the plant'],
     h: ['Trabajo en planta', 'Plant work'],
-    p: ['El producto pasa por nuestra sala de proceso, donde se lava, clasifica y controla antes de su empaque.', 'Our product goes through our processing room, where it is washed, graded and checked before packing.'],
-    cap: ['Proceso de lavado y clasificación en planta.', 'Washing and grading process at the plant.'] },
-  { img: '/img/frozen-shrimp.webp', alt: ['Camarón congelado a granel, listo para exportación', 'Bulk frozen shrimp, ready for export'],
+    p: ['El camarón pasa por procesos de lavado, clasificación y control antes de su empaque, según las operaciones realizadas en planta.', 'Shrimp goes through washing, grading and quality checks before packing, as part of our plant operations.'],
+    cap: ['Procesos de lavado y clasificación del camarón en planta.', 'Shrimp washing and grading process at the plant.'] },
+  { img: '/img/frozen-shrimp.webp', alt: ['Camarón congelado preparado para comercialización mayorista', 'Frozen shrimp prepared for wholesale trade'],
     h: ['Camarón congelado', 'Frozen shrimp'],
-    p: ['Nuestra línea principal de exportación, en volúmenes comerciales y en cadena de frío hasta su despacho.', 'Our main export line, in commercial volumes and under cold-chain control until dispatch.'],
-    cap: ['Camarón congelado a granel.', 'Bulk frozen shrimp.'] },
-  { img: '/img/other-seafood.webp', alt: ['Variedad de productos del mar sobre hielo', 'A variety of seafood products on ice'],
+    p: ['Nuestra línea comercial principal, orientada a compradores mayoristas e importadores que requieren camarón congelado en volúmenes comerciales y bajo cadena de frío.', 'Our main commercial line, geared to wholesale buyers and importers who require frozen shrimp in commercial volumes and under cold-chain control.'],
+    cap: ['Camarón congelado preparado para comercialización mayorista.', 'Frozen shrimp prepared for wholesale trade.'] },
+  { img: '/img/other-seafood.webp', alt: ['Variedad de productos pesqueros de origen ecuatoriano', 'A variety of fishery products of Ecuadorian origin'],
     h: ['Otros productos pesqueros', 'Other fishery products'],
-    p: ['La actividad registrada incluye productos pesqueros además del camarón. Consúltenos la disponibilidad.', 'Our registered activity includes fishery products besides shrimp. Ask us about availability.'],
-    cap: ['Imagen de referencia.', 'Reference image.'] },
+    p: ['Nuestra actividad comercial también comprende otros productos pesqueros. Consulte las opciones y disponibilidad para su mercado.', 'Our commercial activity also includes other fishery products. Ask about options and availability for your market.'],
+    cap: ['Variedad de productos pesqueros de origen ecuatoriano.', 'A variety of fishery products of Ecuadorian origin.'] },
 ];
 
 export default function Products() {
@@ -54,8 +54,8 @@ export default function Products() {
     <section id="productos" ref={r}>
       <div className="wrap pr">
         <div className="pr-head rv">
-          <h2><Words es="Camarón y productos del mar para quien compra en volumen" en="Shrimp and seafood for buyers who purchase in volume" /></h2>
-          <p className="intro"><T es="Elija una línea para ver más. Cuéntenos qué necesita y le respondemos con una cotización." en="Choose a line to see more. Tell us what you need and we will reply with a quote." /></p>
+          <h2><Words es="Camarón y productos pesqueros para compradores mayoristas." en="Shrimp and fishery products for wholesale buyers." /></h2>
+          <p className="intro"><T es="Líneas comerciales para importadores y distribuidores de origen ecuatoriano. Elija una categoría y consulte la disponibilidad." en="Commercial lines for importers and distributors of Ecuadorian origin. Choose a category and ask about availability." /></p>
         </div>
         <div className="pr-body">
           <ul className="pl-list">

@@ -5,9 +5,9 @@ import { Words } from '../ui.jsx';
 
 // Propuesta de valor: de Ecuador a mercados internacionales, en tres elementos.
 const VALUE = [
-  [['Origen ecuatoriano', 'Ecuadorian Origin'], ['Productos del mar provenientes de Ecuador.', 'Seafood products from Ecuador.']],
-  [['Volúmenes comerciales', 'Commercial Volumes'], ['Camarones congelados para negocios y distribuidores.', 'Frozen shrimp supply for businesses and distributors.']],
-  [['Alcance internacional', 'International Reach'], ['Conectamos productos ecuatorianos con oportunidades en mercados internacionales.', 'Connecting Ecuadorian products with opportunities in global markets.']],
+  [['Origen ecuatoriano', 'Ecuadorian origin'], ['Productos pesqueros provenientes de Ecuador, país reconocido por su actividad acuícola y pesquera.', 'Fishery products from Ecuador, a country recognized for its aquaculture and fishing industry.']],
+  [['Volúmenes comerciales', 'Commercial volumes'], ['Oferta de camarón congelado orientada a importadores, distribuidores y compradores mayoristas.', 'Frozen shrimp supply geared to importers, distributors and wholesale buyers.']],
+  [['Proyección internacional', 'International reach'], ['Desde Guayaquil, conectamos productos ecuatorianos con oportunidades en distintos mercados.', 'From Guayaquil, we connect Ecuadorian products with opportunities in different markets.']],
 ];
 
 export default function Value() {
@@ -28,9 +28,9 @@ export default function Value() {
     <section id="nosotros" ref={r}>
       <div className="wrap vp-grid">
         <div className="vp-text">
-          <p className="eyebrow rv"><T es="Nuestra propuesta" en="Our approach" /></p>
-          <h2><Words es="Productos del mar ecuatorianos que conectan negocios con oportunidades." en="Ecuadorian seafood connecting businesses with opportunities." /></h2>
-          <p className="intro rv"><T es="EXPOMARIFRES conecta a importadores y distribuidores con camarón congelado y productos del mar de origen ecuatoriano, en volúmenes pensados para el negocio." en="EXPOMARIFRES connects importers and distributors with frozen shrimp and seafood of Ecuadorian origin, in volumes built for business." /></p>
+          <p className="eyebrow rv"><T es="Propuesta comercial" en="Our offer" /></p>
+          <h2><Words es="Productos pesqueros ecuatorianos para el comercio internacional." en="Ecuadorian fishery products for international trade." /></h2>
+          <p className="intro rv"><T es="Conectamos a importadores y distribuidores con camarón congelado y otros productos pesqueros de origen ecuatoriano, mediante operaciones de comercio mayorista con orientación internacional." en="We connect importers and distributors with frozen shrimp and other fishery products of Ecuadorian origin, through wholesale trade operations with an international focus." /></p>
           <ul className="vp-list">
             {VALUE.map(([h, p], n) => (
               <li className="vp-item" key={h[0]}>
@@ -40,16 +40,16 @@ export default function Value() {
             ))}
           </ul>
           <p className="vp-note rv">
-            <b><T es="Más de 15 años de trayectoria comercial." en="Over 15 years of commercial experience." /></b>
+            <b><T es="Más de 18 años de trayectoria empresarial." en="Over 18 years in business." /></b>
             {' '}<span>Guayaquil, Ecuador · <T es="Desde 2008" en="Since 2008" /></span>
           </p>
         </div>
         <figure className="vp-fig">
           <div className="vp-photo frm">
-            <img src="/img/frozen-export.webp" alt="Camarón congelado listo para exportación" width="900" height="1125" loading="lazy" decoding="async" />
+            <img src="/img/frozen-export.webp" alt="Camarón congelado ecuatoriano preparado para su comercialización internacional" width="900" height="1125" loading="lazy" decoding="async" />
             <i className="tl" aria-hidden="true" /><i className="br" aria-hidden="true" />
           </div>
-          <figcaption><T es="Camarón congelado, listo para exportación." en="Frozen shrimp, ready for export." /></figcaption>
+          <figcaption><T es="Camarón congelado ecuatoriano, listo para su comercialización internacional." en="Ecuadorian frozen shrimp, ready for international trade." /></figcaption>
         </figure>
       </div>
     </section>

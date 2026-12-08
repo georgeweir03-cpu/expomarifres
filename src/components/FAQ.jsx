@@ -8,23 +8,23 @@ import { Words } from '../ui.jsx';
 const FAQ = [
   [
     ['¿Qué productos comercializa EXPOMARIFRES?', 'What products does EXPOMARIFRES commercialize?'],
-    ['Nuestra línea principal es el camarón congelado; también comercializamos otros productos pesqueros. Escríbanos su consulta y le confirmamos la disponibilidad.',
-     'Our main line is frozen shrimp; we also commercialize other fishery products. Write to us with your inquiry and we will confirm availability.'],
+    ['La empresa se especializa en la comercialización mayorista de camarón congelado y también contempla otros productos pesqueros dentro de su actividad comercial. La disponibilidad puede consultarse directamente con el equipo comercial.',
+     'The company specializes in the wholesale trade of frozen shrimp and also offers other fishery products as part of its commercial activity. Availability can be checked directly with our commercial team.'],
   ],
   [
     ['¿Puedo solicitar volúmenes comerciales de camarón congelado?', 'Can I request commercial volumes of frozen shrimp?'],
-    ['Sí, puede solicitarnos camarón congelado en volúmenes comerciales. Cuéntenos la cantidad y el destino que necesita y le respondemos con la información correspondiente.',
-     'Yes, you can request frozen shrimp in commercial volumes. Tell us the quantity and destination you need, and we will reply with the corresponding information.'],
+    ['Sí. EXPOMARIFRES orienta su actividad comercial a importadores, distribuidores y compradores mayoristas. Puede enviar su requerimiento indicando el volumen y las características del producto para recibir información sobre disponibilidad.',
+     'Yes. EXPOMARIFRES focuses its commercial activity on importers, distributors and wholesale buyers. You can send your request indicating the volume and product characteristics to receive information on availability.'],
   ],
   [
     ['¿Cómo puedo solicitar una cotización?', 'How can I request a quotation?'],
-    ['Complete el formulario de contacto o escríbanos por WhatsApp indicando el producto y el volumen que necesita. Le respondemos directamente con una cotización.',
-     'Fill out the contact form or write to us on WhatsApp, indicating the product and volume you need. We will reply directly with a quote.'],
+    ['Puede completar el formulario de contacto o comunicarse directamente por WhatsApp. Es recomendable especificar el producto, el volumen requerido y el país de destino para facilitar la evaluación de su solicitud.',
+     'You can fill out the contact form or reach us directly on WhatsApp. We recommend specifying the product, the volume required and the destination country, to help us evaluate your request.'],
   ],
   [
     ['¿Cómo puedo establecer una relación comercial con EXPOMARIFRES?', 'How can I establish a business relationship with EXPOMARIFRES?'],
-    ['Escríbanos contándonos sobre su negocio y lo que busca. A partir de su primera consulta, revisamos la información y construimos la relación comercial paso a paso, con trato directo y claridad en cada cotización.',
-     'Write to us about your business and what you are looking for. From your first inquiry, we review the details and build the business relationship step by step, with direct dealings and clarity in every quote.'],
+    ['Puede iniciar el contacto a través de nuestros canales comerciales. El equipo de la empresa revisará sus requerimientos y le proporcionará información sobre disponibilidad y condiciones comerciales.',
+     'You can start by reaching out through our commercial channels. Our team will review your requirements and provide information on availability and commercial terms.'],
   ],
 ];
 
@@ -43,7 +43,7 @@ export default function FAQPage() {
       <div className="wrap faq-grid">
         <div className="faq-head">
           <div className="faq-h2w"><h2><Words es="Preguntas frecuentes" en="Frequently asked questions" /></h2></div>
-          <p className="intro rv"><T es="Resolvemos las dudas más comunes sobre nuestros productos y la forma de trabajar con nosotros." en="We answer the most common questions about our products and how to work with us." /></p>
+          <p className="intro rv"><T es="Información para compradores internacionales sobre nuestros productos, nuestra actividad comercial y el proceso de atención." en="Information for international buyers on our products, our commercial activity and our service process." /></p>
         </div>
         <ul className="faq-list">
           {FAQ.map(([q, a], n) => {

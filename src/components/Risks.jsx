@@ -3,11 +3,11 @@ import { gsap, NO_REDUCE } from '../motion.js';
 import { T, useLang } from '../lang.jsx';
 import { Words, Arrow } from '../ui.jsx';
 
-// El riesgo de no tener un proveedor confiable -> la respuesta -> transición a la propuesta de valor.
+// La necesidad del comprador -> lo que valora -> transición a la propuesta comercial.
 const SIGNS = [
-  ['Calidad inconsistente', 'Inconsistent Quality'],
-  ['Disponibilidad limitada', 'Limited Availability'],
-  ['Interrupciones en el abastecimiento', 'Supply Disruptions'],
+  ['Calidad del producto', 'Product quality'],
+  ['Disponibilidad comercial', 'Commercial availability'],
+  ['Continuidad del abastecimiento', 'Supply continuity'],
 ];
 
 export default function Risks() {
@@ -30,17 +30,17 @@ export default function Risks() {
         <div className="rk-col">
           <div className="rk-head">
             <h2><Words
-              es="¿Qué ocurre cuando el abastecimiento de productos del mar no está garantizado?"
-              en="What happens when your seafood supply is not guaranteed?" /></h2>
+              es="Un abastecimiento confiable comienza con el proveedor adecuado."
+              en="A reliable supply starts with the right supplier." /></h2>
           </div>
           <div className="rk-ans">
             <i className="rk-rule" aria-hidden="true" />
             <p className="intro rv">
-              <T es="Un suministro irregular, la calidad inconsistente y la falta de disponibilidad pueden afectar sus operaciones y la confianza de sus clientes."
-                 en="Inconsistent supply, varying product quality and limited availability can disrupt your operations and affect your customers' trust." />
+              <T es="La disponibilidad, la calidad del producto y el cumplimiento de las condiciones comerciales son factores fundamentales para la continuidad de sus operaciones."
+                 en="Availability, product quality and compliance with commercial terms are essential to keep your operations running without interruption." />
             </p>
             <p className="intro rv rk-bridge">
-              <T es="Su negocio merece un abastecimiento confiable." en="Your business deserves a reliable supply." />
+              <T es="Su negocio necesita un proveedor que comprenda sus requerimientos." en="Your business needs a supplier who understands your requirements." />
             </p>
             <ul className="rk-tags rv">
               {SIGNS.map(([es, en]) => (
@@ -53,13 +53,13 @@ export default function Risks() {
           </div>
         </div>
         <figure className="rk-photo frm" aria-hidden={false}>
-          <img src="/img/riesgo.webp" alt={l === 'en' ? 'Shrimp fresh on ice, ready for processing' : 'Camarón fresco sobre hielo, listo para su proceso'} width="1000" height="1333" loading="lazy" decoding="async" />
+          <img src="/img/risks-shrimp.webp" alt={l === 'en' ? 'Ecuadorian shrimp, selected and prepared for commercialization' : 'Camarón ecuatoriano seleccionado y preparado para su comercialización'} width="1000" height="1333" loading="lazy" decoding="async" />
           <i className="tl" aria-hidden="true" /><i className="br" aria-hidden="true" />
         </figure>
       </div>
       <div className="wrap rk-close">
         <p><T es="Esto es lo que le ofrecemos." en="Here's what we offer." /></p>
-        <a className="btn btn-line" href="#nosotros"><T es="Conoce nuestra propuesta" en="See what we offer" /><Arrow /></a>
+        <a className="btn btn-line" href="#nosotros"><T es="Conozca nuestra propuesta" en="See our proposal" /><Arrow /></a>
       </div>
     </section>
   );

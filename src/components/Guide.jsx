@@ -5,15 +5,15 @@ import { Words, Arrow } from '../ui.jsx';
 export default function Guide() {
   const { l } = useLang();
   return (
-    <section id="aliado" className="sec-dark gd">
+    <section id="aliado" className="sec-teal gd">
       <div className="wrap gd-grid">
         <div className="gd-msg">
-          <h2><Words es="Más que un proveedor, un aliado para su negocio." en="More than a supplier, your business partner." /></h2>
-          <p className="intro rv"><T es="Entendemos las necesidades del comercio de productos del mar. Por eso, trabajamos para construir relaciones comerciales basadas en la confianza y conectar negocios con productos ecuatorianos." en="We understand the demands of the seafood trade. That's why we focus on building trusted commercial relationships and connecting businesses with Ecuadorian seafood products." /></p>
-          <a className="btn btn-pri gd-cta" href="#contacto"><T es="Trabajemos juntos" en="Let's work together" /><Arrow /></a>
+          <h2><Words es="Un aliado comercial para sus operaciones de importación." en="A trade partner for your import operations." /></h2>
+          <p className="intro rv"><T es="Construimos relaciones comerciales basadas en la confianza y la comunicación, enfocadas en la comercialización mayorista de camarón y productos pesqueros para importadores y distribuidores interesados en origen ecuatoriano." en="We build commercial relationships based on trust and communication, focused on the wholesale trade of shrimp and fishery products for importers and distributors interested in Ecuadorian origin." /></p>
+          <a className="btn btn-pri gd-cta" href="#contacto"><T es="Establezca contacto comercial" en="Get in touch" /><Arrow /></a>
         </div>
         <figure className="gd-photo frm">
-          <img src="/img/compromiso.webp" alt={l === 'en' ? 'Aerial view of a container port' : 'Vista aérea de un puerto de contenedores'} width="1100" height="823" loading="lazy" decoding="async" />
+          <img src="/img/compromiso.webp" alt={l === 'en' ? 'Logistics and commercial operations linked to international trade' : 'Operaciones logísticas y comerciales vinculadas al comercio internacional'} width="1100" height="823" loading="lazy" decoding="async" />
           <i className="tl" aria-hidden="true" /><i className="br" aria-hidden="true" />
         </figure>
       </div>
