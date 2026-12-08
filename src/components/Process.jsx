@@ -5,9 +5,9 @@ import { Words, Arrow } from '../ui.jsx';
 
 // Describe el proceso comercial real: el mismo que ofrece el formulario de contacto. No se inventan pasos.
 const STEPS = [
-  [['Escríbenos', 'Write to us'], ['Cuéntanos qué producto y qué volumen necesitas, por el formulario o por WhatsApp.', 'Tell us what product and volume you need, through the form or WhatsApp.']],
-  [['Revisamos tu consulta', 'We review your inquiry'], ['Confirmamos disponibilidad y condiciones para tu pedido.', 'We confirm availability and terms for your order.']],
-  [['Te respondemos con una cotización', 'We reply with a quote'], ['Recibes una respuesta directa de la empresa, sin intermediarios.', 'You get a direct reply from the company, with no intermediaries.']],
+  [['Envíe su solicitud', 'Send your request'], ['Indique el producto de su interés, el volumen requerido y el mercado de destino, por formulario o WhatsApp.', 'Tell us the product you are interested in, the volume required and the destination market, through the form or WhatsApp.']],
+  [['Evaluamos sus requerimientos', 'We review your requirements'], ['El equipo comercial revisa su solicitud y verifica la disponibilidad y las condiciones correspondientes.', 'Our commercial team reviews your request and checks availability and the applicable terms.']],
+  [['Reciba su cotización', 'Receive your quote'], ['Preparamos una respuesta comercial de acuerdo con los detalles de su solicitud.', 'We prepare a commercial reply based on the details of your request.']],
 ];
 
 export default function Process() {
@@ -24,8 +24,8 @@ export default function Process() {
     <section id="como-trabajamos" ref={r}>
       <div className="wrap">
         <div className="hw-head">
-          <h2><Words es="Cómo trabajamos" en="How we work" /></h2>
-          <p className="intro rv"><T es="Tres pasos entre tu primera consulta y tu cotización." en="Three steps between your first inquiry and your quote." /></p>
+          <h2><Words es="Un proceso comercial claro y directo." en="A clear, direct commercial process." /></h2>
+          <p className="intro rv"><T es="Facilitamos el contacto con compradores mediante un proceso de atención organizado en tres etapas." en="We make it easy for buyers to reach us, with a service process organized in three stages." /></p>
         </div>
         <i className="hw-rule" aria-hidden="true" />
         <ol className="hw-list">
@@ -37,7 +37,7 @@ export default function Process() {
             </li>
           ))}
         </ol>
-        <a className="btn btn-pri hw-cta" href="#contacto"><T es="Escribir ahora" en="Write to us now" /><Arrow /></a>
+        <a className="btn btn-pri hw-cta" href="#contacto"><T es="Contactar con el equipo comercial" en="Contact our commercial team" /><Arrow /></a>
       </div>
     </section>
   );
