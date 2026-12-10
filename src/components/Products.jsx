@@ -5,6 +5,10 @@ import { Words } from '../ui.jsx';
 
 // Solo se describe lo que está documentado: camarón congelado y actividad en productos pesqueros.
 const ITEMS = [
+  { img: '/img/plant-arrival.webp', alt: ['Camarón recién llegado a planta, antes de su recepción', 'Shrimp freshly arrived at the plant, before intake'],
+    h: ['Arribo a planta', 'Arrival at the plant'],
+    p: ['El camarón ingresa a nuestras instalaciones y da inicio a la recepción de la materia prima, previo a los procesos de planta.', 'Shrimp enters our facility and begins the raw-material intake process, ahead of plant operations.'],
+    cap: ['Camarón recién llegado a planta, al inicio de la recepción de materia prima.', 'Shrimp freshly arrived at the plant, at the start of raw-material intake.'] },
   { img: '/img/plant-work.webp', alt: ['Procesos de lavado y clasificación del camarón en planta', 'Shrimp washing and grading process at the plant'],
     h: ['Trabajo en planta', 'Plant work'],
     p: ['El camarón pasa por procesos de lavado, clasificación y control antes de su empaque, según las operaciones realizadas en planta.', 'Shrimp goes through washing, grading and quality checks before packing, as part of our plant operations.'],
