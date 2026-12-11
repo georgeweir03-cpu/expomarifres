@@ -23,19 +23,16 @@ export default function Certifications() {
     const mm = gsap.matchMedia(r);
     mm.add(NO_REDUCE, () => {
       gsap.from('.cert-chip', { y: 16, opacity: 0, duration: 0.6, stagger: 0.05, ease: 'power3.out', scrollTrigger: { trigger: '.cert-row', start: 'top 88%', once: true } });
-      // Cinta horizontal continua (misma técnica que la cinta de mercados): 2 copias, -50% = bucle sin saltos
-      const tw = gsap.to(track.current, { xPercent: -50, duration: 34, ease: 'none', repeat: -1 });
+      // Cinta horizontal continua (misma técnica que la cinta de mercados): 2 copias, -50% = bucle sin saltos.
+      // No se detiene con el cursor; solo se pausa brevemente si se navega con teclado (accesibilidad).
+      const tw = gsap.to(track.current, { xPercent: -50, duration: 46, ease: 'none', repeat: -1 });
       const pause = () => tw.pause();
       const resume = () => tw.play();
       const el = r.current.querySelector('.cert-row');
-      el.addEventListener('mouseenter', pause);
-      el.addEventListener('mouseleave', resume);
       el.addEventListener('focusin', pause);
       el.addEventListener('focusout', resume);
       return () => {
         tw.kill();
-        el.removeEventListener('mouseenter', pause);
-        el.removeEventListener('mouseleave', resume);
         el.removeEventListener('focusin', pause);
         el.removeEventListener('focusout', resume);
       };

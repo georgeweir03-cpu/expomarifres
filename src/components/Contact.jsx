@@ -82,8 +82,17 @@ export function Contact() {
   );
 }
 export function Footer() {
+  const r = useRef();
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia(r);
+    mm.add(NO_REDUCE, () => {
+      gsap.from(r.current, { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: r.current, start: 'top 95%', once: true } });
+      gsap.from('.fn a', { y: 10, opacity: 0, duration: 0.6, stagger: 0.04, delay: 0.15, ease: 'power3.out', scrollTrigger: { trigger: r.current, start: 'top 95%', once: true } });
+    });
+    return () => mm.revert();
+  }, []);
   return (
-    <footer>
+    <footer ref={r}>
       <div className="wrap">
         <div className="top">
           <div><b>EXPOMARIFRES S.A.</b><br />Mariscos Frescos · Guayaquil, Guayas, Ecuador</div>
