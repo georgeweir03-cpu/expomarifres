@@ -70,7 +70,7 @@ ul,ol{padding:0;list-style:none}
 section{padding:clamp(80px,11vw,150px) 0}
 section.hero{padding:0}
 h2{font-size:clamp(34px,5.2vw,66px);max-width:16ch}
-.wave{position:absolute;left:0;width:100%;height:clamp(34px,5.2vw,78px);display:block;z-index:2;pointer-events:none}
+.wave{position:absolute;left:0;width:100%;height:clamp(28px,4.4vw,62px);display:block;z-index:2;pointer-events:none}
 .wave-top{top:0;transform:translateY(-99%)}
 .wave-bottom{bottom:0;transform:translateY(99%)}
 .sec-sand{background:var(--sand)}
@@ -298,7 +298,7 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 #status{min-height:1.4em;font-size:15px;font-weight:500}
 #status.err{color:#9C2B12}
 
-footer{background:var(--ink-deep);color:#D7E3E8;padding:48px 0 36px;font-size:15px}
+footer{background:var(--ink-deep);color:#D7E3E8;padding:clamp(76px,10vw,112px) 0 36px;position:relative;font-size:15px}
 footer .wrap{display:grid;gap:28px}
 footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 footer .fn{display:flex;flex-wrap:wrap;gap:8px 28px}
