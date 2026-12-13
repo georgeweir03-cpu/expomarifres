@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { gsap, NO_REDUCE } from '../motion.js';
 import { T, useLang } from '../lang.jsx';
 const LINKS = [['compradores', 'Para compradores', 'For buyers'], ['nosotros', 'Nosotros', 'About us'], ['productos', 'Productos', 'Products'], ['empresa', 'Historia', 'History']];
 export default function Header() {
@@ -12,10 +13,16 @@ export default function Header() {
     s();
     window.addEventListener('scroll', s, { passive: true });
     window.addEventListener('keydown', k);
+    // Entrada suave de la barra al cargar la página (una sola vez)
+    const mm = gsap.matchMedia();
+    mm.add(NO_REDUCE, () => {
+      gsap.from('.bar .logo', { opacity: 0, y: -10, duration: 0.7, ease: 'power3.out', delay: 0.1 });
+      gsap.from('.bar nav > *', { opacity: 0, y: -8, duration: 0.6, stagger: 0.06, delay: 0.2, ease: 'power3.out' });
+    });
     // enlace activo según la sección visible
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setAct(e.target.id)), { rootMargin: '-45% 0px -50% 0px' });
     LINKS.concat([['contacto']]).forEach(([id]) => { const el = document.getElementById(id); el && io.observe(el); });
-    return () => { window.removeEventListener('scroll', s); window.removeEventListener('keydown', k); io.disconnect(); };
+    return () => { window.removeEventListener('scroll', s); window.removeEventListener('keydown', k); io.disconnect(); mm.revert(); };
   }, []);
   return (
     <header className={'bar' + (sc ? ' scrolled' : '')}>

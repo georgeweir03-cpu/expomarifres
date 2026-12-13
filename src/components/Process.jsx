@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, NO_REDUCE } from '../motion.js';
 import { T } from '../lang.jsx';
-import { Words, Arrow } from '../ui.jsx';
+import { Words } from '../ui.jsx';
 
 // Describe el proceso comercial real: el mismo que ofrece el formulario de contacto. No se inventan pasos.
 const STEPS = [
@@ -37,7 +37,7 @@ export default function Process() {
             </li>
           ))}
         </ol>
-        <a className="btn btn-pri hw-cta" href="#contacto"><T es="Contactar con el equipo comercial" en="Contact our commercial team" /><Arrow /></a>
+        <a className="btn btn-pri hw-cta" href="#contacto"><T es="Contactar con el equipo comercial" en="Contact our commercial team" /></a>
       </div>
     </section>
   );

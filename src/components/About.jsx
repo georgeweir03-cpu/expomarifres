@@ -40,7 +40,7 @@ export default function About() {
       <div className="wrap ab-grid">
         <figure className="ab-fig">
           <div className="ab-photo frm">
-            <img src="/img/team.webp" alt={l === 'en' ? 'Plant team peeling and preparing shrimp in the processing room' : 'Equipo de planta pelando y preparando camarón en la sala de proceso'} width="900" height="1126" loading="lazy" decoding="async" />
+            <img src="/img/team.webp" alt={l === 'en' ? 'Plant team peeling and preparing shrimp in the processing room' : 'Equipo de planta pelando y preparando camarón en la sala de proceso'} width="1200" height="1000" loading="lazy" decoding="async" />
             <i className="tl" aria-hidden="true" /><i className="br" aria-hidden="true" />
           </div>
           <figcaption><T es="Nuestro equipo en la sala de proceso." en="Our team in the processing room." /></figcaption>

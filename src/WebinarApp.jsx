@@ -6,12 +6,8 @@ import { Words, Arrow } from './ui.jsx';
 import { Footer, WhatsAppFab } from './components/Contact.jsx';
 
 // Deja aquí el ID del video de YouTube cuando esté disponible (la parte final de la URL, ej. "dQw4w9WgXcQ").
-// Mientras esté vacío, se muestra una tarjeta "Próximamente" en su lugar.
-const VIDEOS = [
-  { youtubeId: '', es: 'Webinar 1 · próximamente', en: 'Webinar 1 · coming soon' },
-  { youtubeId: '', es: 'Webinar 2 · próximamente', en: 'Webinar 2 · coming soon' },
-  { youtubeId: '', es: 'Webinar 3 · próximamente', en: 'Webinar 3 · coming soon' },
-];
+// Mientras esté vacío, se muestra una tarjeta "Próximamente" en su lugar. Un solo espacio para un único video.
+const VIDEO = { youtubeId: '', es: 'Nuestro webinar · próximamente', en: 'Our webinar · coming soon' };
 
 function MiniHeader() {
   const { l, setL } = useLang();
@@ -52,7 +48,7 @@ function WebinarPage() {
       gsap.set('.rv', { opacity: 0, y: 20 });
       ScrollTrigger.batch('.rv', { start: 'top 90%', once: true,
         onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out', overwrite: true }) });
-      gsap.from('.wb-vid', { y: 24, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.wb-vids', start: 'top 85%', once: true } });
+      gsap.from('.wb-vid', { y: 24, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.wb-vids', start: 'top 85%', once: true } });
     });
     return () => mm.revert();
   }, []);
@@ -81,18 +77,16 @@ function WebinarPage() {
 
         <section>
           <div className="wrap">
-            <h2><Words es="Nuestros webinars" en="Our webinars" /></h2>
-            <p className="intro rv"><T es="Aquí iremos publicando las grabaciones de nuestros próximos webinars." en="We will publish the recordings of our upcoming webinars here." /></p>
+            <h2><Words es="Nuestro webinar" en="Our webinar" /></h2>
+            <p className="intro rv"><T es="Aquí publicaremos la grabación de nuestro próximo webinar." en="We will publish the recording of our upcoming webinar here." /></p>
             <div className="wb-vids">
-              {VIDEOS.map((v, n) => (
-                <figure className="wb-vid" key={n}>
-                  {v.youtubeId
-                    ? <iframe src={`https://www.youtube.com/embed/${v.youtubeId}`} title={l === 'en' ? v.en : v.es}
-                        loading="lazy" allowFullScreen />
-                    : <div className="wb-placeholder" aria-hidden="true"><span className="wb-play">▶</span></div>}
-                  <figcaption><T es={v.es} en={v.en} /></figcaption>
-                </figure>
-              ))}
+              <figure className="wb-vid">
+                {VIDEO.youtubeId
+                  ? <iframe src={`https://www.youtube.com/embed/${VIDEO.youtubeId}`} title={l === 'en' ? VIDEO.en : VIDEO.es}
+                      loading="lazy" allowFullScreen />
+                  : <div className="wb-placeholder" aria-hidden="true"><span className="wb-play">▶</span></div>}
+                <figcaption><T es={VIDEO.es} en={VIDEO.en} /></figcaption>
+              </figure>
             </div>
           </div>
         </section>

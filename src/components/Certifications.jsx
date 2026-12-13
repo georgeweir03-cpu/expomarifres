@@ -1,10 +1,11 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, NO_REDUCE } from '../motion.js';
-import { T } from '../lang.jsx';
+import { T, useLang } from '../lang.jsx';
 import { Words } from '../ui.jsx';
 
 // Certificaciones reales de la empresa. Se muestran tal como fueron proporcionadas,
-// sin alterar nombres, logotipos ni elementos oficiales.
+// sin alterar nombres, logotipos ni elementos oficiales. Presentación estática:
+// 4 arriba y 3 centradas abajo, cada logo completo y bien visible (sin recorte).
 const CERTS = [
   { img: '/img/certs/fda.webp', name: 'FDA', note: ['Registro sanitario, Estados Unidos', 'Food facility registration, United States'] },
   { img: '/img/certs/haccp.webp', name: 'HACCP', note: ['Análisis de peligros y puntos críticos de control', 'Hazard analysis and critical control points'] },
@@ -17,13 +18,15 @@ const CERTS = [
 
 export default function Certifications() {
   const r = useRef();
+  const { l } = useLang();
   useLayoutEffect(() => {
     const mm = gsap.matchMedia(r);
     mm.add(NO_REDUCE, () => {
-      gsap.from('.cert-card', { y: 22, opacity: 0, scale: 0.96, duration: 0.75, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.cert-grid', start: 'top 85%', once: true } });
+      gsap.from('.cert-cell', { y: 20, opacity: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: '.cert-grid', start: 'top 88%', once: true } });
     });
     return () => mm.revert();
   }, []);
+  const i = l === 'en' ? 1 : 0;
   return (
     <section id="certificaciones" className="sec-sand" ref={r}>
       <div className="wrap">
@@ -33,15 +36,15 @@ export default function Certifications() {
           <p className="intro rv"><T es="La comercialización de productos pesqueros requiere atención a los procesos sanitarios, los controles aplicables y las condiciones de conservación. Estos son los registros y certificaciones asociados a nuestra actividad."
                                    en="Marketing fishery products calls for careful attention to health processes, applicable controls and storage conditions. These are the registrations and certifications associated with our activity." /></p>
         </div>
-        <ul className="cert-grid">
+        <div className="cert-grid">
           {CERTS.map((c) => (
-            <li className="cert-card" key={c.name}>
-              <div className="cert-logo"><img src={c.img} alt={c.name} loading="lazy" decoding="async" /></div>
-              <p className="cert-name">{c.name}</p>
-              <p className="cert-note"><T es={c.note[0]} en={c.note[1]} /></p>
-            </li>
+            <div className="cert-cell" key={c.name}>
+              <div className="cert-box"><img src={c.img} alt={c.name} loading="lazy" decoding="async" /></div>
+              <h3 className="cert-name">{c.name}</h3>
+              <p className="cert-note">{c.note[i]}</p>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );

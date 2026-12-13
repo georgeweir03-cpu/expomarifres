@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap, NO_REDUCE } from '../motion.js';
 import { T, useLang } from '../lang.jsx';
-import { Words, Arrow } from '../ui.jsx';
+import { Words, Arrow, Wave } from '../ui.jsx';
 import { PRODUCT_OPTIONS } from '../data.js';
 // Se configuran en Vercel (Settings → Environment Variables) o en un archivo .env local
 const EMAIL = import.meta.env.VITE_CONTACT_EMAIL || '';
@@ -47,6 +47,8 @@ export function Contact() {
   const i = l === 'en' ? 1 : 0;
   return (
     <section id="contacto" className="sec-cta" ref={r}>
+      <Wave fill="var(--orange)" pos="top" />
+      <div className="sec-reveal">
       <div className="wrap ct">
         <div className="ct-msg">
           <div className="ct-h2w"><h2><Words es="Conecte su negocio con productos pesqueros ecuatorianos" en="Connect your business with Ecuadorian fishery products" /></h2></div>
@@ -78,12 +80,23 @@ export function Contact() {
           <p id="status" role="status" aria-live="polite" className={st?.err ? 'err' : ''}>{st ? MSG[l][st.k] : ''}</p>
         </form>
       </div>
+      </div>
+      <Wave fill="var(--orange)" pos="bottom" />
     </section>
   );
 }
 export function Footer() {
+  const r = useRef();
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia(r);
+    mm.add(NO_REDUCE, () => {
+      gsap.from(r.current, { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: r.current, start: 'top 95%', once: true } });
+      gsap.from('.fn a', { y: 10, opacity: 0, duration: 0.6, stagger: 0.04, delay: 0.15, ease: 'power3.out', scrollTrigger: { trigger: r.current, start: 'top 95%', once: true } });
+    });
+    return () => mm.revert();
+  }, []);
   return (
-    <footer>
+    <footer ref={r}>
       <div className="wrap">
         <div className="top">
           <div><b>EXPOMARIFRES S.A.</b><br />Mariscos Frescos · Guayaquil, Guayas, Ecuador</div>
