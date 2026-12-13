@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, ScrollTrigger, NO_REDUCE } from '../motion.js';
 import { T, useLang } from '../lang.jsx';
+import { Wave } from '../ui.jsx';
 import { DEST } from '../data.js';
 
 export default function Marquee() {
@@ -28,8 +29,12 @@ export default function Marquee() {
   ));
   return (
     <div className="mq" ref={r} role="region" aria-label={l === 'en' ? 'Markets' : 'Mercados'}>
-      <p className="mq-cap"><T es="Mercados" en="Markets" /></p>
-      <div className="mq-in">{row('a')}{row('b', true)}{row('c', true)}{row('d', true)}</div>
+      <Wave fill="var(--orange)" pos="top" />
+      <div className="mq-clip">
+        <p className="mq-cap"><T es="Mercados" en="Markets" /></p>
+        <div className="mq-in">{row('a')}{row('b', true)}{row('c', true)}{row('d', true)}</div>
+      </div>
+      <Wave fill="var(--orange)" pos="bottom" />
     </div>
   );
 }

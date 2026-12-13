@@ -30,6 +30,7 @@ export default function Hero() {
             <source media="(max-width: 1200px)" srcSet="/img/hero-tablet.webp" />
             <img src="/img/hero-main.webp" alt="" width="1150" height="1404" fetchPriority="high" decoding="async" />
           </picture>
+          <p className="hero-geo hf" aria-hidden="true">2°11′S · 79°53′O<span>Guayaquil — Pacífico ecuatoriano</span></p>
         </figure>
         <div className="hero-content">
           <p className="eyebrow hf"><T es="Desde 2008 · Guayaquil, Ecuador" en="Since 2008 · Guayaquil, Ecuador" /></p>

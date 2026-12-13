@@ -4,7 +4,8 @@ import { T, useLang } from '../lang.jsx';
 import { Words } from '../ui.jsx';
 
 // Certificaciones reales de la empresa. Se muestran tal como fueron proporcionadas,
-// sin alterar nombres, logotipos ni elementos oficiales.
+// sin alterar nombres, logotipos ni elementos oficiales. Presentación estática:
+// 4 arriba y 3 centradas abajo, cada logo completo y bien visible (sin recorte).
 const CERTS = [
   { img: '/img/certs/fda.webp', name: 'FDA', note: ['Registro sanitario, Estados Unidos', 'Food facility registration, United States'] },
   { img: '/img/certs/haccp.webp', name: 'HACCP', note: ['Análisis de peligros y puntos críticos de control', 'Hazard analysis and critical control points'] },
@@ -17,36 +18,15 @@ const CERTS = [
 
 export default function Certifications() {
   const r = useRef();
-  const track = useRef();
   const { l } = useLang();
   useLayoutEffect(() => {
     const mm = gsap.matchMedia(r);
     mm.add(NO_REDUCE, () => {
-      gsap.from('.cert-chip', { y: 16, opacity: 0, duration: 0.6, stagger: 0.05, ease: 'power3.out', scrollTrigger: { trigger: '.cert-row', start: 'top 88%', once: true } });
-      // Cinta horizontal continua (misma técnica que la cinta de mercados): 2 copias, -50% = bucle sin saltos.
-      // No se detiene con el cursor; solo se pausa brevemente si se navega con teclado (accesibilidad).
-      const tw = gsap.to(track.current, { xPercent: -50, duration: 46, ease: 'none', repeat: -1 });
-      const pause = () => tw.pause();
-      const resume = () => tw.play();
-      const el = r.current.querySelector('.cert-row');
-      el.addEventListener('focusin', pause);
-      el.addEventListener('focusout', resume);
-      return () => {
-        tw.kill();
-        el.removeEventListener('focusin', pause);
-        el.removeEventListener('focusout', resume);
-      };
+      gsap.from('.cert-cell', { y: 20, opacity: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: '.cert-grid', start: 'top 88%', once: true } });
     });
     return () => mm.revert();
   }, []);
   const i = l === 'en' ? 1 : 0;
-  const chip = (c, hide, k) => (
-    <div className="cert-chip" key={k} aria-hidden={hide || undefined} tabIndex={hide ? -1 : 0} title={c.note[i]}>
-      <img className="cert-logo-mq" src={c.img} alt={hide ? '' : c.name} loading="lazy" decoding="async" />
-      <span className="cert-name-mq">{c.name}</span>
-      <i className="cert-sep" aria-hidden="true">✦</i>
-    </div>
-  );
   return (
     <section id="certificaciones" className="sec-sand" ref={r}>
       <div className="wrap">
@@ -56,11 +36,14 @@ export default function Certifications() {
           <p className="intro rv"><T es="La comercialización de productos pesqueros requiere atención a los procesos sanitarios, los controles aplicables y las condiciones de conservación. Estos son los registros y certificaciones asociados a nuestra actividad."
                                    en="Marketing fishery products calls for careful attention to health processes, applicable controls and storage conditions. These are the registrations and certifications associated with our activity." /></p>
         </div>
-        <div className="cert-row">
-          <div className="cert-track" ref={track}>
-            {CERTS.map((c, n) => chip(c, false, 'a' + n))}
-            {CERTS.map((c, n) => chip(c, true, 'b' + n))}
-          </div>
+        <div className="cert-grid">
+          {CERTS.map((c) => (
+            <div className="cert-cell" key={c.name}>
+              <div className="cert-box"><img src={c.img} alt={c.name} loading="lazy" decoding="async" /></div>
+              <h3 className="cert-name">{c.name}</h3>
+              <p className="cert-note">{c.note[i]}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

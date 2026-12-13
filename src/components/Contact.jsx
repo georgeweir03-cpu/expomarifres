@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap, NO_REDUCE } from '../motion.js';
 import { T, useLang } from '../lang.jsx';
-import { Words, Arrow } from '../ui.jsx';
+import { Words, Arrow, Wave } from '../ui.jsx';
 import { PRODUCT_OPTIONS } from '../data.js';
 // Se configuran en Vercel (Settings → Environment Variables) o en un archivo .env local
 const EMAIL = import.meta.env.VITE_CONTACT_EMAIL || '';
@@ -47,6 +47,8 @@ export function Contact() {
   const i = l === 'en' ? 1 : 0;
   return (
     <section id="contacto" className="sec-cta" ref={r}>
+      <Wave fill="var(--orange)" pos="top" />
+      <div className="sec-reveal">
       <div className="wrap ct">
         <div className="ct-msg">
           <div className="ct-h2w"><h2><Words es="Conecte su negocio con productos pesqueros ecuatorianos" en="Connect your business with Ecuadorian fishery products" /></h2></div>
@@ -78,6 +80,8 @@ export function Contact() {
           <p id="status" role="status" aria-live="polite" className={st?.err ? 'err' : ''}>{st ? MSG[l][st.k] : ''}</p>
         </form>
       </div>
+      </div>
+      <Wave fill="var(--orange)" pos="bottom" />
     </section>
   );
 }

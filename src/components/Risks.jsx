@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, NO_REDUCE } from '../motion.js';
 import { T, useLang } from '../lang.jsx';
-import { Words, Arrow } from '../ui.jsx';
+import { Words, Wave } from '../ui.jsx';
 
 // La necesidad del comprador -> lo que valora -> transición a la propuesta comercial.
 const SIGNS = [
@@ -26,6 +26,7 @@ export default function Risks() {
   }, []);
   return (
     <section id="compradores" className="sec-dark rk" ref={r}>
+      <div className="sec-reveal">
       <div className="wrap rk-grid">
         <div className="rk-col">
           <div className="rk-head">
@@ -59,8 +60,10 @@ export default function Risks() {
       </div>
       <div className="wrap rk-close">
         <p><T es="Esto es lo que le ofrecemos." en="Here's what we offer." /></p>
-        <a className="btn btn-line" href="#nosotros"><T es="Conozca nuestra propuesta" en="See our proposal" /><Arrow /></a>
+        <a className="btn btn-line" href="#nosotros"><T es="Conozca nuestra propuesta" en="See our proposal" /></a>
       </div>
+      </div>
+      <Wave fill="var(--ink-deep)" pos="bottom" />
     </section>
   );
 }
