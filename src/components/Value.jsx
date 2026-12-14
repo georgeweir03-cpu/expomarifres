@@ -18,6 +18,7 @@ const VALUE = [
 
 export default function Value() {
   const r = useRef();
+  const vidRef = useRef();
   const { l } = useLang();
   useLayoutEffect(() => {
     const mm = gsap.matchMedia(r);
@@ -29,6 +30,19 @@ export default function Value() {
       gsap.from('.vp-item', { x: -18, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.vp-list', start: 'top 82%', once: true } });
     });
     return () => mm.revert();
+  }, []);
+  // El video se reproduce solo (silenciado, como exigen los navegadores) apenas entra
+  // en pantalla, y se pausa al salir; los controles dejan que el visitante active el sonido.
+  useLayoutEffect(() => {
+    const v = vidRef.current;
+    if (!v) return;
+    v.muted = true;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }), { threshold: 0.5 });
+    io.observe(v);
+    return () => io.disconnect();
   }, []);
   return (
     <section id="nosotros" ref={r}>
@@ -53,9 +67,14 @@ export default function Value() {
         <figure className="vp-fig">
           <div className="vp-photo has-video frm">
             <video
+              ref={vidRef}
               src="/video/propuesta-comercial.mp4"
               poster="/img/propuesta-comercial-poster.webp"
               controls
+              controlsList="nodownload noremoteplayback"
+              onContextMenu={(e) => e.preventDefault()}
+              disablePictureInPicture
+              muted
               playsInline
               preload="metadata"
               aria-label={l === 'en' ? 'EXPOMARIFRES: from the plant to international trade' : 'EXPOMARIFRES: de la planta al comercio internacional'}

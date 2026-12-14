@@ -41,7 +41,7 @@ ul,ol{padding:0;list-style:none}
 }
 
 /* barra superior */
-.bar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.bar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);transition:box-shadow .3s;transform:translateZ(0);-webkit-transform:translateZ(0);will-change:transform}
 .bar.scrolled{box-shadow:0 6px 24px rgba(11,36,46,.12)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--bar);transition:min-height .3s var(--ease)}
 .bar.scrolled .wrap{min-height:72px}
@@ -57,7 +57,7 @@ ul,ol{padding:0;list-style:none}
 .lang button{min-width:46px;min-height:44px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px var(--body);cursor:pointer;transition:background-color .2s,color .2s}
 .lang button:hover{background:var(--sand)}
 .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
-.bar .btn{min-height:44px;padding:0 22px}
+.bar .btn{min-height:44px;padding:0 22px;position:relative;top:1px}
 .burger{display:none;width:48px;height:48px;border:1.5px solid var(--ink);border-radius:50%;background:#fff;cursor:pointer;padding:0;position:relative}
 .burger span,.burger span::before,.burger span::after{position:absolute;left:13px;width:20px;height:2px;background:var(--ink);transition:transform .3s var(--ease),background-color .2s}
 .burger span{top:22px}.burger span::before,.burger span::after{content:"";left:0}
@@ -158,9 +158,8 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .rk-ans .intro{font-size:19px;max-width:46ch;color:#C9D9DF}
 .rk-ans .intro + .intro{margin-top:22px}
 .rk-bridge{font:700 clamp(19px,2vw,24px)/1.35 var(--display);color:#fff}
-.rk-close{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-top:clamp(56px,8vw,96px);padding-top:clamp(28px,4vw,44px);border-top:1px solid rgba(255,255,255,.22)}
+.rk-close{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;margin-top:clamp(56px,8vw,96px);padding-top:clamp(28px,4vw,44px);border-top:1px solid rgba(255,255,255,.22)}
 .rk-close p{font:800 clamp(22px,2.8vw,34px)/1.2 var(--display);max-width:30ch;margin:0}
-.rk-close .btn{margin-top:-28px}
 .rk-tags{margin-top:clamp(40px,5vw,60px);padding-top:clamp(20px,3vw,28px);border-left:1px solid var(--line-a,rgba(224,123,57,.4));padding-left:clamp(20px,3vw,30px)}
 .rk-tags li{display:flex;align-items:center;gap:16px;padding:9px 0}
 .rk-tags li:nth-child(2){margin-left:22px}
@@ -205,7 +204,7 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .sec-dark .eyebrow,.sec-teal .eyebrow,.sec-azure .eyebrow{color:var(--yellow)}
 
 /* nosotros: propuesta de valor — foto a la izquierda, para alternar con "El riesgo" */
-.vp-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,7vw,100px);align-items:start}
+.vp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,7vw,100px);align-items:center}
 .vp-text{order:1}
 .vp-fig{order:0}
 .vp-list{margin-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
@@ -221,8 +220,9 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .vp-fig{position:sticky;top:120px;margin:0}
 .vp-photo{overflow:hidden;aspect-ratio:4/5;background:var(--sand)}
 .vp-photo img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:center}
-/* video vertical (9:16): su propio formato en vez del recorte 4/5 de las fotos */
-.vp-photo.has-video{aspect-ratio:9/16;max-height:72vh;background:var(--ink-deep)}
+/* video vertical (9:16): su propio formato en vez del recorte 4/5 de las fotos.
+   Se limita por ancho (no por alto) para que la proporción 9:16 se mantenga siempre. */
+.vp-photo.has-video{aspect-ratio:9/16;max-width:min(460px,100%);margin-inline:auto;background:var(--ink-deep)}
 .vp-photo video{display:block;width:100%;height:100%;object-fit:cover;transform-origin:center;background:var(--ink-deep)}
 
 /* cómo trabajamos */
@@ -393,7 +393,7 @@ footer b{font:700 22px var(--display);color:#fff}
   .ab-photo img{object-position:50% 40%}
   .vp-fig{position:static;order:-1}
   .vp-photo{aspect-ratio:16/10}
-  .vp-photo.has-video{aspect-ratio:9/16;max-height:62vh}
+  .vp-photo.has-video{aspect-ratio:9/16;max-width:min(400px,100%)}
   .hw-list{grid-template-columns:1fr;gap:28px}
   .fr2{grid-template-columns:1fr}
 }
