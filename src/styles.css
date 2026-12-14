@@ -298,6 +298,80 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 #status{min-height:1.4em;font-size:15px;font-weight:500}
 #status.err{color:#9C2B12}
 
+/* formulario nativo de HubSpot embebido en Contacto: variables --hsf-* (soportadas por
+   js.hsforms.net/forms/embed) heredan los tokens de marca al formulario sin tocar su
+   validación ni su conexión con el CRM. El contenedor da el aspecto de tarjeta. */
+.hbspt-wrap{
+  background:#fff;border-radius:var(--r);padding:clamp(22px,3vw,36px);
+  min-height:380px;overflow:hidden;
+  --hsf-global__font-family:var(--body);
+  --hsf-global__font-size:16px;
+  --hsf-global__color:var(--ink);
+  --hsf-global-error__color:#9C2B12;
+  --hsf-row__horizontal-spacing:16px;
+  --hsf-row__vertical-spacing:16px;
+  --hsf-module__vertical-spacing:16px;
+  --hsf-heading__font-family:var(--display);
+  --hsf-heading__color:var(--ink);
+  --hsf-richtext__font-family:var(--body);
+  --hsf-richtext__color:var(--muted);
+  --hsf-field-label__font-family:var(--body);
+  --hsf-field-label__font-size:15px;
+  --hsf-field-label__color:var(--ink);
+  --hsf-field-label-requiredindicator__color:var(--orange-ink);
+  --hsf-field-description__font-family:var(--body);
+  --hsf-field-description__color:var(--muted);
+  --hsf-field-footer__font-family:var(--body);
+  --hsf-field-footer__color:var(--muted);
+  --hsf-field-input__font-family:var(--body);
+  --hsf-field-input__color:var(--ink);
+  --hsf-field-input__background-color:#fff;
+  --hsf-field-input__placeholder-color:#8C8578;
+  --hsf-field-input__border-color:#8C8578;
+  --hsf-field-input__border-width:1.5px;
+  --hsf-field-input__border-style:solid;
+  --hsf-field-input__border-radius:var(--r);
+  --hsf-field-input__padding:13px 14px;
+  --hsf-field-textarea__font-family:var(--body);
+  --hsf-field-textarea__color:var(--ink);
+  --hsf-field-textarea__background-color:#fff;
+  --hsf-field-textarea__placeholder-color:#8C8578;
+  --hsf-field-textarea__border-color:#8C8578;
+  --hsf-field-textarea__border-width:1.5px;
+  --hsf-field-textarea__border-style:solid;
+  --hsf-field-textarea__border-radius:var(--r);
+  --hsf-field-textarea__padding:13px 14px;
+  --hsf-field-checkbox__background-color:#fff;
+  --hsf-field-checkbox__color:var(--ink);
+  --hsf-field-checkbox__border-color:#8C8578;
+  --hsf-field-checkbox__border-width:1.5px;
+  --hsf-field-checkbox__border-style:solid;
+  --hsf-field-radio__background-color:#fff;
+  --hsf-field-radio__color:var(--ink);
+  --hsf-field-radio__border-color:#8C8578;
+  --hsf-field-radio__border-width:1.5px;
+  --hsf-field-radio__border-style:solid;
+  --hsf-button__font-family:var(--body);
+  --hsf-button__font-size:16px;
+  --hsf-button__color:#fff;
+  --hsf-button__background-color:var(--ink);
+  --hsf-button__border-radius:999px;
+  --hsf-button__padding:16px 30px;
+  --hsf-erroralert__font-family:var(--body);
+  --hsf-erroralert__color:#9C2B12;
+  --hsf-infoalert__font-family:var(--body);
+  --hsf-infoalert__color:var(--muted);
+  --hsf-background__background-color:transparent;
+  --hsf-background__border-width:0;
+  --hsf-background__border-radius:0;
+  --hsf-background__padding:0;
+}
+.hbspt-wrap .hs-form-frame{display:block;width:100%}
+.hbspt-wrap .hs-form-frame iframe{display:block;width:100%!important;border:0}
+.hbspt-wrap .hs-form-frame:empty{min-height:340px;display:flex;align-items:center;justify-content:center;text-align:center}
+.hbspt-wrap .hs-form-frame:empty::before{content:"Cargando formulario…";font:400 15px/1.5 var(--body);color:var(--muted)}
+html:lang(en) .hbspt-wrap .hs-form-frame:empty::before{content:"Loading form…"}
+
 footer{background:var(--ink-deep);color:#D7E3E8;padding:clamp(76px,10vw,112px) 0 36px;position:relative;font-size:15px}
 footer .wrap{display:grid;gap:28px}
 footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
