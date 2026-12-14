@@ -57,9 +57,17 @@ el CRM de HubSpot; no hay envío por correo ni lógica propia de validación.
 ## Fotos
 - Portada: `hero-main.webp` (escritorio), `hero-tablet.webp` (tablet) y `hero-wide.webp` (recorte horizontal para móvil). Se cambian por archivos con el mismo nombre; si el encuadre cambia mucho, ajustar también `object-position` en `.hero-fig img` (`src/styles.css`).
 - Productos (`Products.jsx`): `plant-work.webp` (trabajo en planta), `frozen-shrimp.webp` (camarón congelado), `other-seafood.webp` (otros productos pesqueros).
-- Nuestra Historia (`About.jsx`): `team.webp`. Nosotros (`Value.jsx`): `frozen-export.webp`.
+- Nuestra Historia (`About.jsx`): `team.webp`.
+- Nosotros (`Value.jsx`): ya no usa foto; muestra el video `public/video/propuesta-comercial.mp4`
+  (poster `public/img/propuesta-comercial-poster.webp`, generado del propio video). `frozen-export.webp`
+  quedó sin usar, se puede borrar si no se necesita en otro lado.
 - Para compradores (`Risks.jsx`): `risks-shrimp.webp`. Aliado comercial (`Guide.jsx`): `compromiso.webp`.
 - Certificaciones (`Certifications.jsx`): logos reales en `public/img/certs/` (fda, haccp, gmp, ce, dipoa, inp-ecuador, magap). No modificar estos archivos: son sellos oficiales de la empresa.
+
+## LinkedIn
+El botón del header (donde antes estaba "Webinar") apunta a `LINKEDIN_URL` en
+`src/components/Header.jsx`, todavía vacío. Hay que pegar ahí la URL real de la
+página de LinkedIn de la empresa.
 
 ## Pendiente cuando se conozca el dominio
 `og:image` con URL absoluta, `canonical` y `sitemap.xml`.

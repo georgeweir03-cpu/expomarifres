@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { gsap, NO_REDUCE } from '../motion.js';
 import { T, useLang } from '../lang.jsx';
 const LINKS = [['compradores', 'Para compradores', 'For buyers'], ['nosotros', 'Nosotros', 'About us'], ['productos', 'Productos', 'Products'], ['empresa', 'Historia', 'History']];
+const LINKEDIN_URL = 'https://www.linkedin.com/in/expomarifres-s-a-646486456';
 export default function Header() {
   const { l, setL } = useLang();
   const [open, setOpen] = useState(false);
@@ -34,7 +35,7 @@ export default function Header() {
           <div className="lang" role="group" aria-label="Idioma / Language">
             {['es', 'en'].map((x) => <button key={x} type="button" aria-pressed={l === x} onClick={() => setL(x)}>{x.toUpperCase()}</button>)}
           </div>
-          <a className="btn btn-ghost" href="/webinar.html"><T es="Webinar" en="Webinar" /></a>
+          <a className="btn btn-ghost" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
           <a className="btn btn-pri" href="#contacto"><T es="Contacto" en="Contact" /></a>
         </nav>
       </div>

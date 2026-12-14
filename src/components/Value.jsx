@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, NO_REDUCE } from '../motion.js';
-import { T } from '../lang.jsx';
+import { T, useLang } from '../lang.jsx';
 import { Words } from '../ui.jsx';
 
 // Propuesta de valor: de Ecuador a mercados internacionales, en tres elementos (no es una secuencia, por
@@ -18,17 +18,31 @@ const VALUE = [
 
 export default function Value() {
   const r = useRef();
+  const vidRef = useRef();
+  const { l } = useLang();
   useLayoutEffect(() => {
     const mm = gsap.matchMedia(r);
     mm.add(NO_REDUCE, () => {
       // Foto: se descubre de derecha a izquierda (lo contrario de "Empresa", para variar la composición)
       gsap.fromTo('.vp-photo', { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: { trigger: '.vp-photo', start: 'top 82%', once: true } });
-      gsap.fromTo('.vp-photo img', { scale: 1.26 }, { scale: 1.06, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: '.vp-photo', start: 'top 82%', once: true } });
-      gsap.to('.vp-photo img', { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.vp-photo', start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.fromTo('.vp-photo img, .vp-photo video', { scale: 1.26 }, { scale: 1.06, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: '.vp-photo', start: 'top 82%', once: true } });
       // Lista de diferenciadores: cada número y fila entran en cascada
       gsap.from('.vp-item', { x: -18, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.vp-list', start: 'top 82%', once: true } });
     });
     return () => mm.revert();
+  }, []);
+  // El video se reproduce solo (silenciado, como exigen los navegadores) apenas entra
+  // en pantalla, y se pausa al salir; los controles dejan que el visitante active el sonido.
+  useLayoutEffect(() => {
+    const v = vidRef.current;
+    if (!v) return;
+    v.muted = true;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }), { threshold: 0.5 });
+    io.observe(v);
+    return () => io.disconnect();
   }, []);
   return (
     <section id="nosotros" ref={r}>
@@ -51,11 +65,23 @@ export default function Value() {
           </p>
         </div>
         <figure className="vp-fig">
-          <div className="vp-photo frm">
-            <img src="/img/frozen-export.webp" alt="Camarón congelado ecuatoriano preparado para su comercialización internacional" width="900" height="1125" loading="lazy" decoding="async" />
+          <div className="vp-photo has-video frm">
+            <video
+              ref={vidRef}
+              src="/video/propuesta-comercial.mp4"
+              poster="/img/propuesta-comercial-poster.webp"
+              controls
+              controlsList="nodownload noremoteplayback"
+              onContextMenu={(e) => e.preventDefault()}
+              disablePictureInPicture
+              muted
+              playsInline
+              preload="metadata"
+              aria-label={l === 'en' ? 'EXPOMARIFRES: from the plant to international trade' : 'EXPOMARIFRES: de la planta al comercio internacional'}
+            />
             <i className="tl" aria-hidden="true" /><i className="br" aria-hidden="true" />
           </div>
-          <figcaption><T es="Camarón congelado ecuatoriano, listo para su comercialización internacional." en="Ecuadorian frozen shrimp, ready for international trade." /></figcaption>
+          <figcaption><T es="Así preparamos el camarón ecuatoriano para su comercialización internacional." en="This is how we prepare Ecuadorian shrimp for international trade." /></figcaption>
         </figure>
       </div>
     </section>

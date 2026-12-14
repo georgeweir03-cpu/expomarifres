@@ -41,7 +41,7 @@ ul,ol{padding:0;list-style:none}
 }
 
 /* barra superior */
-.bar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.bar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);transition:box-shadow .3s;transform:translateZ(0);-webkit-transform:translateZ(0);will-change:transform}
 .bar.scrolled{box-shadow:0 6px 24px rgba(11,36,46,.12)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--bar);transition:min-height .3s var(--ease)}
 .bar.scrolled .wrap{min-height:72px}
@@ -57,7 +57,7 @@ ul,ol{padding:0;list-style:none}
 .lang button{min-width:46px;min-height:44px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px var(--body);cursor:pointer;transition:background-color .2s,color .2s}
 .lang button:hover{background:var(--sand)}
 .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
-.bar .btn{min-height:44px;padding:0 22px}
+.bar .btn{min-height:44px;padding:0 22px;position:relative;top:1px}
 .burger{display:none;width:48px;height:48px;border:1.5px solid var(--ink);border-radius:50%;background:#fff;cursor:pointer;padding:0;position:relative}
 .burger span,.burger span::before,.burger span::after{position:absolute;left:13px;width:20px;height:2px;background:var(--ink);transition:transform .3s var(--ease),background-color .2s}
 .burger span{top:22px}.burger span::before,.burger span::after{content:"";left:0}
@@ -71,6 +71,10 @@ section{padding:clamp(80px,11vw,150px) 0}
 section.hero{padding:0}
 h2{font-size:clamp(34px,5.2vw,66px);max-width:16ch}
 .wave{position:absolute;left:0;width:100%;height:clamp(28px,4.4vw,62px);display:block;z-index:2;pointer-events:none}
+/* El contenido real siempre por encima de la ola decorativa (evita que tape botones,
+   p. ej. "Conozca nuestra propuesta" en Compradores): .sec-reveal gana su propio
+   contexto de apilamiento al recibir clip-path por GSAP, así que necesita z-index propio. */
+.sec-reveal{position:relative;z-index:3}
 .wave-top{top:0;transform:translateY(-99%)}
 .wave-bottom{bottom:0;transform:translateY(99%)}
 .sec-sand{background:var(--sand)}
@@ -154,9 +158,8 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .rk-ans .intro{font-size:19px;max-width:46ch;color:#C9D9DF}
 .rk-ans .intro + .intro{margin-top:22px}
 .rk-bridge{font:700 clamp(19px,2vw,24px)/1.35 var(--display);color:#fff}
-.rk-close{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-top:clamp(56px,8vw,96px);padding-top:clamp(28px,4vw,44px);border-top:1px solid rgba(255,255,255,.22)}
+.rk-close{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;margin-top:clamp(56px,8vw,96px);padding-top:clamp(28px,4vw,44px);border-top:1px solid rgba(255,255,255,.22)}
 .rk-close p{font:800 clamp(22px,2.8vw,34px)/1.2 var(--display);max-width:30ch;margin:0}
-.rk-close .btn{margin-top:-28px}
 .rk-tags{margin-top:clamp(40px,5vw,60px);padding-top:clamp(20px,3vw,28px);border-left:1px solid var(--line-a,rgba(224,123,57,.4));padding-left:clamp(20px,3vw,30px)}
 .rk-tags li{display:flex;align-items:center;gap:16px;padding:9px 0}
 .rk-tags li:nth-child(2){margin-left:22px}
@@ -201,7 +204,7 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .sec-dark .eyebrow,.sec-teal .eyebrow,.sec-azure .eyebrow{color:var(--yellow)}
 
 /* nosotros: propuesta de valor — foto a la izquierda, para alternar con "El riesgo" */
-.vp-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,7vw,100px);align-items:start}
+.vp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,7vw,100px);align-items:center}
 .vp-text{order:1}
 .vp-fig{order:0}
 .vp-list{margin-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
@@ -217,6 +220,10 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .vp-fig{position:sticky;top:120px;margin:0}
 .vp-photo{overflow:hidden;aspect-ratio:4/5;background:var(--sand)}
 .vp-photo img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:center}
+/* video vertical (9:16): su propio formato en vez del recorte 4/5 de las fotos.
+   Se limita por ancho (no por alto) para que la proporción 9:16 se mantenga siempre. */
+.vp-photo.has-video{aspect-ratio:9/16;max-width:min(460px,100%);margin-inline:auto;background:var(--ink-deep)}
+.vp-photo video{display:block;width:100%;height:100%;object-fit:cover;transform-origin:center;background:var(--ink-deep)}
 
 /* cómo trabajamos */
 .hw-head{max-width:46ch}
@@ -242,21 +249,6 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .spec .ln{position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink)}
 .spec dt{color:var(--muted);font-size:15px}
 .spec dd{margin:0;font-weight:600}
-
-/* página de webinars */
-.wb-hero{padding-top:clamp(140px,16vw,180px)}
-.wb-hero h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.5vw,58px);line-height:1.08;letter-spacing:-.01em;color:var(--yellow);max-width:18ch}
-.wb-hero .intro{color:#D7E3E8;margin-top:20px;max-width:58ch}
-.wb-vids{margin-top:clamp(28px,4vw,40px);max-width:860px}
-.wb-vid{margin:0}
-.wb-vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r)}
-.wb-placeholder{aspect-ratio:16/9;border-radius:var(--r);background:var(--sand);display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--line)}
-.wb-play{width:72px;height:72px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:4px;transition:transform .25s var(--ease)}
-.wb-vid:hover .wb-play{transform:scale(1.08)}
-.wb-vid figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
-.wb-sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
-.wb-sub .intro{color:var(--muted)}
-@media (max-width:860px){.wb-sub{grid-template-columns:1fr}}
 
 /* preguntas frecuentes: pregunta fija a la izquierda, acordeón a la derecha */
 .faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:start}
@@ -401,6 +393,7 @@ footer b{font:700 22px var(--display);color:#fff}
   .ab-photo img{object-position:50% 40%}
   .vp-fig{position:static;order:-1}
   .vp-photo{aspect-ratio:16/10}
+  .vp-photo.has-video{aspect-ratio:9/16;max-width:min(400px,100%)}
   .hw-list{grid-template-columns:1fr;gap:28px}
   .fr2{grid-template-columns:1fr}
 }
