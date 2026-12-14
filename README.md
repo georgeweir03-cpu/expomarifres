@@ -27,12 +27,32 @@ npm run preview    # probar el build
 Vercel: Framework Preset "Vite" (o "Other" con `npm run build` y salida `dist`).
 
 ## Contacto
-Variables de entorno (Vercel → Settings → Environment Variables, o archivo `.env`):
+El bloque de correo/WhatsApp (columna izquierda de la sección Contacto) sigue usando
+variables de entorno (Vercel → Settings → Environment Variables, o archivo `.env`):
 ```
 VITE_CONTACT_EMAIL=ventas@tudominio.com
 VITE_CONTACT_WHATSAPP=+593999999999
 ```
-Sin correo, el formulario avisa que el envío no está configurado y no se muestran datos de contacto vacíos.
+Sin correo/WhatsApp configurado, simplemente no se muestra esa línea.
+
+### Formulario de HubSpot
+El formulario (columna derecha) es el formulario nativo de HubSpot, embebido con
+`src/components/HubspotForm.jsx`. Las contactos quedan registrados directamente en
+el CRM de HubSpot; no hay envío por correo ni lógica propia de validación.
+
+- Portal y formulario están fijos en `src/components/Contact.jsx`
+  (`HUBSPOT_PORTAL_ID`, `HUBSPOT_FORM_ID`, `HUBSPOT_REGION`). Si cambian de formulario
+  en HubSpot, solo hay que actualizar esos tres valores.
+- El script `js.hsforms.net/forms/embed/<portalId>.js` se carga una sola vez
+  (aunque el componente se remonte) y detecta automáticamente el `<div class="hs-form-frame">`.
+- El aspecto visual (colores, tipografía, radios, botón) se define en `src/styles.css`
+  dentro de `.hbspt-wrap`, usando las variables `--hsf-*` que HubSpot expone para
+  los formularios creados con el editor nuevo. Si el formulario fue creado con el
+  **editor legado** de HubSpot, estas variables no aplican: en ese caso hay que activar
+  "Set as raw HTML form" en Compartir → código de inserción, y volver a pegar ese código
+  en `HubspotForm.jsx` para poder estilizarlo con CSS normal.
+- Mientras el script carga, se muestra un texto breve ("Cargando formulario…"/"Loading
+  form…") dentro de la misma tarjeta; desaparece solo en cuanto HubSpot inserta el formulario.
 
 ## Fotos
 - Portada: `hero-main.webp` (escritorio), `hero-tablet.webp` (tablet) y `hero-wide.webp` (recorte horizontal para móvil). Se cambian por archivos con el mismo nombre; si el encuadre cambia mucho, ajustar también `object-position` en `.hero-fig img` (`src/styles.css`).
