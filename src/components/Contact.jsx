@@ -60,7 +60,6 @@ export function Footer() {
           <nav className="fn" aria-label="Pie">
             <a href="/#compradores"><T es="Para compradores" en="For buyers" /></a><a href="/#nosotros"><T es="Nosotros" en="About us" /></a>
             <a href="/#productos"><T es="Productos" en="Products" /></a><a href="/#empresa"><T es="Nuestra historia" en="Our history" /></a>
-            <a href="/webinar.html">Webinar</a>
             <a href="/#contacto"><T es="Contacto" en="Contact" /></a>
           </nav>
         </div>
